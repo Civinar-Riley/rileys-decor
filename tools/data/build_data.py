@@ -365,7 +365,7 @@ BLOCKS = [
         "textures": tex("lattice_window"),
         "drops": "自身 ×1（空手也掉落）",
         "recipe": "有序 3×3：四角 #minecraft:planks ×4 + 四边木棍 ×4（中心空）→ 4",
-        "notes": "贴图含透明镂空（顶面 100 像素、侧面 64 像素）。",
+        "notes": "顶面镂空 144 像素，侧面镂空 100 像素。连铺时两边各一像素，合成两像素宽的格棂。",
     },
     {
         "id": "carved_pillar", "zh_cn": "雕纹石柱", "en_us": "Carved Pillar", "batch": 1,
@@ -476,7 +476,7 @@ BLOCKS = [
         "textures": tex("meander_stone_bricks"),
         "drops": "自身 ×1（任意镐即可掉落）",
         "recipe": "有序 2×2：雕纹石柱 ×4 → 4",
-        "notes": "顶面回纹拼花方砖，侧面错缝石砖 + 每砖小回纹。",
+        "notes": "顶面四角相接拼成回纹，侧面上下两排石砖错开半砖。",
     },
     {
         "id": "meander_stone_bricks_stairs", "zh_cn": "回纹石砖楼梯", "en_us": "Meander Stone Brick Stairs", "batch": 2,

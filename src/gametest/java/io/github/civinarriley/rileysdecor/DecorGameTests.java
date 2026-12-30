@@ -333,7 +333,9 @@ public final class DecorGameTests {
     @GameTest(template = "empty")
     public static void woodRecipes(GameTestHelper test) {
         Item s = Items.STICK;
-        for (var wood : BuiltInRegistries.ITEM.getTagOrThrow(ItemTags.PLANKS)) {
+        var planks = BuiltInRegistries.ITEM.getTag(ItemTags.PLANKS).orElseThrow();
+        test.assertTrue(planks.size() > 0, "No planks available for recipe tests");
+        for (var wood : planks) {
             Item p = wood.value();
             craft(test, LATTICE_DOOR.get(), 3, 2, p,s, p,s, p,s);
             craft(test, LATTICE_DOOR.get(), 3, 2, s,p, s,p, s,p);
