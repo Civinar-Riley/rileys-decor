@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rileys_decor:block/stone_plinth_slab"
+    },
+    "type=double": {
+      "model": "rileys_decor:block/stone_plinth"
+    },
+    "type=top": {
+      "model": "rileys_decor:block/stone_plinth_slab_top"
+    }
+  }
+}

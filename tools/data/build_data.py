@@ -1,17 +1,24 @@
 # -*- coding: utf-8 -*-
-"""生成《莱利的装饰模组 / Riley's Décor》数据文件：配方、战利品表、标签、语言、方块属性 JSON 与打包 zip。
-运行：python build_data.py
+"""生成《莱利的装饰模组 / Riley's Décor》数据资源：配方、战利品表、标签、语言（写入 src/main/resources）
+以及 docs/方块属性.json。
+运行：python tools/data/build_data.py
 """
 import json
 import os
-import zipfile
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+RES = os.path.join(ROOT, "src", "main", "resources")
+DOCS = os.path.join(ROOT, "docs")
 NS = "rileys_decor"
 
 
 def w(rel, obj):
-    path = os.path.join(BASE, rel)
+    rel = rel.replace("\\", "/")
+    if rel.startswith("data/") or rel.startswith("assets/"):
+        path = os.path.join(RES, *rel.split("/"))
+    else:
+        path = os.path.join(DOCS, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
@@ -470,91 +477,4 @@ w("方块属性.json", {
     "blocks": BLOCKS,
 })
 
-# ---------------------------------------------------------------- README
-readme = """# 莱利的装饰模组 · 数据文件（Riley's Décor · `rileys_decor`）
-
-目标版本：Minecraft 1.21.1 / NeoForge。本目录是**可直接拷进模组工程**的数据与资源包（配方 / 战利品表 / 标签 / 语言），
-配套贴图在 `..\\装饰方块贴图\\textures\\block\\`（20 张 16×16 PNG）。
-
-## 目录
-
-```
-数据文件/
-├─ data/
-│  ├─ minecraft/tags/block/          # 往原版标签追加（pickaxe/axe/needs_stone_tool/doors/wooden_doors/fences/wooden_fences/slabs/stairs）
-│  └─ rileys_decor/
-│     ├─ recipe/                     # 16 条：12 条有序合成 + 4 条切石机
-│     └─ loot_table/blocks/          # 12 个方块战利品表
-├─ assets/rileys_decor/lang/         # zh_cn.json / en_us.json
-├─ 方块属性.json                      # 12 个方块的完整数值属性（硬度/抗性/工具/音效/亮度/可燃/渲染层/状态等）
-└─ README.md
-```
-
-## 安装到模组工程
-
-1. `data/` 和 `assets/` 拷到 `src/main/resources/` 下（若已有同名标签文件，把 `values` 合并即可）。
-2. 把 `..\\装饰方块贴图\\textures\\block\\*.png` 拷到 `src/main/resources/assets/rileys_decor/textures/block/`。
-3. 代码侧按 `方块属性.json` 注册方块（Block 类 / 硬度 / 音效 / 亮度 / `noOcclusion()` / `requiresCorrectToolForDrops()` 等）。
-
-## 代码侧要点
-
-| 方块 | 注册类 | 关键设置 |
-|---|---|---|
-| copper_lantern / stone_lantern | `Block` | `lightLevel` 15 / 12，`strength(3.0,6.0)` / `(2.0,6.0)` |
-| lattice_window | `Block` | `noOcclusion()`；客户端渲染层 `cutout_mipped`；`FireBlock.setFlammable(5,20)` |
-| carved_pillar | `RotatedPillarBlock` | `axis` x/y/z，默认 y |
-| wooden_crate | `Block` | 无方块实体；`FireBlock.setFlammable(5,20)` |
-| copper_brick | `Block` | `strength(3.0,6.0)`，`requiresCorrectToolForDrops()` |
-| lattice_door | `DoorBlock` | 需 `BlockSetType`/`WoodType`；`noOcclusion()`，`cutout_mipped`；`FireBlock.setFlammable(5,20)` |
-| wooden_railing | 仿 `FenceBlock` | `north/east/south/west` 连接；碰撞箱 1 格高挡路；`noOcclusion()`，`cutout_mipped`；可燃(5,20) |
-| stone_plinth | `SlabBlock` | `type` 三态；不可含水；`noOcclusion()` |
-| meander_stone_bricks | `Block` | 满方块 `solid` |
-| meander_stone_bricks_stairs | `StairBlock` | 构造参数传 `meander_stone_bricks` 的默认状态；可含水 |
-| meander_stone_bricks_slab | `SlabBlock` | 可含水（`waterlogged`） |
-
-## 配方一览（产物 @ rileys_decor）
-
-| 配方文件 | 形状 / 原料 | 产物 |
-|---|---|---|
-| copper_lantern | 3×3：8 铜锭围 1 萤石 | 铜绿宫灯 ×1 |
-| stone_lantern | 3×3：四角石砖台阶 + 四边石砖 + 中心火把 | 石灯笼 ×1 |
-| lattice_window | 3×3：四角 #planks + 四边木棍，中心空 | 木格窗 ×4 |
-| carved_pillar | 3×3：左右列石砖、中列石砖台阶 | 雕纹石柱 ×3 |
-| carved_pillar_from_stonecutting | 切石机：石砖 | 雕纹石柱 ×1 |
-| wooden_crate | 3×3：上下行 #planks、中行两侧木棍 | 木箱 ×2 |
-| copper_brick | 2×2：氧化切制铜块 | 铜绿雕砖 ×4 |
-| copper_brick_from_stonecutting | 切石机：氧化切制铜块 | 铜绿雕砖 ×1 |
-| lattice_door | 2×3：左列 #planks、右列木棍 | 木格门 ×3 |
-| wooden_railing | 2×3：两侧木棍、中列 #planks | 木栏杆 ×3 |
-| stone_plinth | 1×3：雕纹石柱 | 柱础 ×6 |
-| meander_stone_bricks | 2×2：雕纹石柱 | 回纹石砖 ×4 |
-| meander_stone_bricks_stairs | 3×3 楼梯形：回纹石砖 ×6 | 回纹石砖楼梯 ×4 |
-| meander_stone_bricks_stairs_from_stonecutting | 切石机：回纹石砖 | 回纹石砖楼梯 ×1 |
-| meander_stone_bricks_slab | 1×3：回纹石砖 | 回纹石砖台阶 ×6 |
-| meander_stone_bricks_slab_from_stonecutting | 切石机：回纹石砖 | 回纹石砖台阶 ×2 |
-
-## 战利品表要点
-
-- 普通满块 / 楼梯 / 栏杆 / 窗 / 箱 / 灯：`survives_explosion` 下掉落自身 ×1；石/铜类是否掉落由代码侧 `requiresCorrectToolForDrops()` 控制。
-- `lattice_door`：仅 `half=lower` 时掉落 1 扇（防双格重复掉落）。
-- `stone_plinth` / `meander_stone_bricks_slab`：`type=double` 时 `set_count=2`，单层掉 1，带 `explosion_decay`。
-
-## 待办（未随本包提供）
-
-- `blockstates/*.json` 与 `models/block/*.json`、`models/item/*.json`（贴图映射：`cube` 顶/底= `_top`，四侧= `_side`；木格门上下格、栏杆/柱础沿用对应模型）。
-- Java 注册代码（`DeferredRegister.Blocks` 等）与创造模式标签页。
-- 建议用 `runData` 或直接拷入本包验证配方与掉落。
-"""
-with open(os.path.join(BASE, "README.md"), "w", encoding="utf-8") as f:
-    f.write(readme)
-
-# ---------------------------------------------------------------- 打包 zip
-zpath = os.path.join(os.path.dirname(BASE), "莱利的装饰模组_数据文件.zip")
-with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-    for root, _, files in os.walk(BASE):
-        for fn in files:
-            if fn in ("build_data.py",) or fn.endswith(".zip"):
-                continue
-            full = os.path.join(root, fn)
-            z.write(full, arcname=os.path.relpath(full, BASE))
-print("ok:", len(RECIPES), "recipes,", len(LOOT), "loot,", len(TAGS), "tags ->", zpath)
+print("ok:", len(RECIPES), "recipes,", len(LOOT), "loot,", len(TAGS), "tags")

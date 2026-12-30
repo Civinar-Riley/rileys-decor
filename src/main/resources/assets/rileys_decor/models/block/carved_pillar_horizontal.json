@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "rileys_decor:block/carved_pillar_top",
+    "side": "rileys_decor:block/carved_pillar_side",
+    "particle": "rileys_decor:block/carved_pillar_side"
+  }
+}

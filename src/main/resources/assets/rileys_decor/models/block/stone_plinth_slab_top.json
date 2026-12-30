@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "particle": "rileys_decor:block/stone_plinth_side",
+    "bottom": "rileys_decor:block/stone_plinth_top",
+    "top": "rileys_decor:block/stone_plinth_top",
+    "side": "rileys_decor:block/stone_plinth_side"
+  }
+}

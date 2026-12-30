@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "particle": "rileys_decor:block/meander_stone_bricks_side",
+    "bottom": "rileys_decor:block/meander_stone_bricks_top",
+    "top": "rileys_decor:block/meander_stone_bricks_top",
+    "side": "rileys_decor:block/meander_stone_bricks_side"
+  }
+}

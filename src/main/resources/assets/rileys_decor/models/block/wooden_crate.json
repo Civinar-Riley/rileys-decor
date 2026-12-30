@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "rileys_decor:block/wooden_crate_side",
+    "down": "rileys_decor:block/wooden_crate_top",
+    "up": "rileys_decor:block/wooden_crate_top",
+    "north": "rileys_decor:block/wooden_crate_side",
+    "south": "rileys_decor:block/wooden_crate_side",
+    "east": "rileys_decor:block/wooden_crate_side",
+    "west": "rileys_decor:block/wooden_crate_side"
+  }
+}

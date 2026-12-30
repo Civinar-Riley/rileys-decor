@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
-"""《装饰方块》16x16 贴图量产脚本：6 个方块 x 顶面/侧面，外加等距预览图。
-运行：python generate.py
+"""《莱利的装饰模组 / Riley's Décor》16x16 贴图生成脚本（两批共 12 个方块）。
+
+运行：python tools/textures/generate.py
 输出：
-  textures/block/<id>_top.png, <id>_side.png   （16x16，可直接丢进资源包 textures/block/）
-  preview/preview_sheet.png                     （总览预览）
-  preview/<id>.png                              （单块大图预览）
+  src/main/resources/assets/rileys_decor/textures/block/<id>_top/_side.png   方块贴图（16x16 RGBA）
+  src/main/resources/assets/rileys_decor/textures/item/lattice_door.png    木格门物品图标（16x16）
+  previews/textures/batch1/preview_sheet.png + <id>.png                   第一批预览
+  previews/textures/batch2/preview_sheet_batch2.png + <id>.png            第二批预览
 """
 import os
 import random
-import zipfile
 from PIL import Image, ImageDraw, ImageFont
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-TEXDIR = os.path.join(BASE, "textures", "block")
-PREVDIR = os.path.join(BASE, "preview")
-os.makedirs(TEXDIR, exist_ok=True)
-os.makedirs(PREVDIR, exist_ok=True)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+TEXDIR = os.path.join(ROOT, "src", "main", "resources", "assets", "rileys_decor", "textures", "block")
+ITEMDIR = os.path.join(ROOT, "src", "main", "resources", "assets", "rileys_decor", "textures", "item")
+PREVDIR_B1 = os.path.join(ROOT, "previews", "textures", "batch1")
+PREVDIR_B2 = os.path.join(ROOT, "previews", "textures", "batch2")
+for _d in (TEXDIR, ITEMDIR, PREVDIR_B1, PREVDIR_B2):
+    os.makedirs(_d, exist_ok=True)
 
 BLOCKS = [
     ("copper_lantern", "铜绿宫灯"),
@@ -950,6 +954,14 @@ def save_textures():
             for c in range(16):
                 px[c, r] = hex2rgba(grid[r][c])
         img.save(os.path.join(TEXDIR, name + ".png"))
+    # 木格门物品图标：上格格棂 + 下格门板上下拼成 16x16
+    if "lattice_door_top" in TEXTURES and "lattice_door_bottom" in TEXTURES:
+        top = Image.open(os.path.join(TEXDIR, "lattice_door_top.png")).convert("RGBA")
+        bottom = Image.open(os.path.join(TEXDIR, "lattice_door_bottom.png")).convert("RGBA")
+        icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        icon.paste(top.resize((16, 8), Image.Resampling.NEAREST), (0, 0))
+        icon.paste(bottom.resize((16, 8), Image.Resampling.NEAREST), (0, 8))
+        icon.save(os.path.join(ITEMDIR, "lattice_door.png"))
     return True
 
 
@@ -1086,7 +1098,7 @@ def build_previews():
     cards = [build_card(bid, cn, font_title, font_small, font_cap) for bid, cn in BLOCKS]
     # 单块预览
     for (bid, cn), card in zip(BLOCKS, cards):
-        card.save(os.path.join(PREVDIR, bid + ".png"))
+        card.save(os.path.join(PREVDIR_B1, bid + ".png"))
     # 总览
     cols, rows = 2, 3
     gap = 20
@@ -1098,7 +1110,7 @@ def build_previews():
         x = gap + cc * (760 + gap)
         y = gap + rr * (400 + gap)
         sheet.paste(card, (x, y))
-    sheet.save(os.path.join(PREVDIR, "preview_sheet.png"))
+    sheet.save(os.path.join(PREVDIR_B1, "preview_sheet.png"))
     return True
 
 
@@ -1155,24 +1167,14 @@ def build_batch2_previews():
     for i, card in enumerate(cards):
         rr, cc = divmod(i, 2)
         sheet.paste(card, (gap + cc * (760 + gap), gap + rr * (400 + gap)))
-    sheet.save(os.path.join(PREVDIR, "preview_sheet_batch2.png"))
+    sheet.save(os.path.join(PREVDIR_B2, "preview_sheet_batch2.png"))
     for (bid, cn, kind), card in zip(BATCH2, cards):
-        card.save(os.path.join(PREVDIR, bid + ".png"))
+        card.save(os.path.join(PREVDIR_B2, bid + ".png"))
     return True
-
-
-def build_zip():
-    zpath = os.path.join(BASE, "装饰方块贴图_16x16.zip")
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for name in sorted(TEXTURES):
-            p = os.path.join(TEXDIR, name + ".png")
-            z.write(p, arcname="textures/block/" + name + ".png")
-    return zpath
 
 
 if __name__ == "__main__":
     save_textures()
     build_previews()
     build_batch2_previews()
-    build_zip()
     print("done:", TEXDIR)

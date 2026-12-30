@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "rileys_decor:block/copper_lantern_side",
+    "down": "rileys_decor:block/copper_lantern_top",
+    "up": "rileys_decor:block/copper_lantern_top",
+    "north": "rileys_decor:block/copper_lantern_side",
+    "south": "rileys_decor:block/copper_lantern_side",
+    "east": "rileys_decor:block/copper_lantern_side",
+    "west": "rileys_decor:block/copper_lantern_side"
+  }
+}

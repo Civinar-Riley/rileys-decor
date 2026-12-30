@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rileys_decor"
+version="${version}"
+displayName="莱利的装饰模组 | Riley's Décor"
+authors="Civinar-Riley"
+description='''A vanilla-flavoured decorative building set: copper lanterns, stone lanterns, lattice windows, carved pillars, wooden crates and more. 原版风格的装饰方块合集。'''
+
+[[dependencies.rileys_decor]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rileys_decor]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "rileys_decor:block/wooden_railing_side"
+  }
+}
