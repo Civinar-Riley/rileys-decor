@@ -1,1 +1,7 @@
-{"pack":{"pack_format":34,"description":"Riley's Décor · 莱利的装饰模组"}}
+{
+  "pack": {
+    "pack_format": 34,
+    "supported_formats": [34, 48],
+    "description": "Riley's Décor · 莱利的装饰模组"
+  }
+}

@@ -133,8 +133,47 @@ RECIPES = {
     "meander_stone_bricks_slab_from_stonecutting.json": stonecut(f"{NS}:meander_stone_bricks", "meander_stone_bricks_slab", 2),
 }
 
+# 每个成品的主要原料。切石机与工作台使用相同的解锁条件。
+UNLOCK_MATERIAL = {
+    "copper_lantern": "minecraft:copper_ingot",
+    "stone_lantern": "minecraft:stone_bricks",
+    "lattice_window": "#minecraft:planks",
+    "carved_pillar": "minecraft:stone_bricks",
+    "wooden_crate": "#minecraft:planks",
+    "copper_brick": "minecraft:oxidized_cut_copper",
+    "lattice_door": "#minecraft:planks",
+    "wooden_railing": "#minecraft:planks",
+    "stone_plinth": f"{NS}:carved_pillar",
+    "meander_stone_bricks": f"{NS}:carved_pillar",
+    "meander_stone_bricks_stairs": f"{NS}:meander_stone_bricks",
+    "meander_stone_bricks_slab": f"{NS}:meander_stone_bricks",
+}
+
+
+def recipe_unlock(recipe_id, material):
+    return {
+        "parent": "minecraft:recipes/root",
+        "criteria": {
+            "has_material": {
+                "trigger": "minecraft:inventory_changed",
+                "conditions": {"items": [{"items": material}]},
+            },
+            "has_the_recipe": {
+                "trigger": "minecraft:recipe_unlocked",
+                "conditions": {"recipe": recipe_id},
+            },
+        },
+        "requirements": [["has_material", "has_the_recipe"]],
+        "rewards": {"recipes": [recipe_id]},
+    }
+
+
 for name, data in RECIPES.items():
     w(os.path.join("data", NS, "recipe", name), data)
+    recipe_id = f"{NS}:{os.path.splitext(name)[0]}"
+    material = UNLOCK_MATERIAL[data["result"]["id"].split(":")[1]]
+    category = "redstone" if data.get("category") == "redstone" else "building_blocks"
+    w(os.path.join("data", NS, "advancement", "recipes", category, name), recipe_unlock(recipe_id, material))
 
 
 # ---------------------------------------------------------------- 战利品表（12 个方块）
@@ -181,6 +220,7 @@ def loot_door(block):
 
 
 def loot_slab(block):
+    # 先决定掉落数量，再逐件应用 explosion_decay，避免用 survives_explosion 重复判定。
     return {
         "type": "minecraft:block",
         "random_sequence": f"{NS}:blocks/{block}",
@@ -188,7 +228,6 @@ def loot_slab(block):
             {
                 "rolls": 1,
                 "bonus_rolls": 0,
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
                 "entries": [
                     {
                         "type": "minecraft:item",
@@ -253,6 +292,11 @@ TAGS = {
 for name, values in TAGS.items():
     w(os.path.join("data", "minecraft", "tags", "block", name + ".json"), btag(values))
 
+# 原版 doors / fences 物品标签已包含对应的 wooden_* 子标签。
+ITEM_TAGS = ("wooden_doors", "wooden_fences", "slabs", "stairs")
+for name in ITEM_TAGS:
+    w(os.path.join("data", "minecraft", "tags", "item", name + ".json"), btag(TAGS[name]))
+
 
 # ---------------------------------------------------------------- 语言文件
 NAMES = [
@@ -310,7 +354,7 @@ BLOCKS = [
     },
     {
         "id": "lattice_window", "zh_cn": "木格窗", "en_us": "Lattice Window", "batch": 1,
-        "block_class": "Block（noOcclusion，cutout_mipped）",
+        "block_class": "TransparentBlock（noOcclusion，cutout_mipped）",
         "hardness": 2.0, "explosion_resistance": 3.0,
         "tool": {"preferred": "axe", "mineable_tag": "minecraft:mineable/axe", "requires_correct_tool_for_drops": False, "needs_stone_tool": False},
         "sound": "WOOD", "light_level": 0,
@@ -375,11 +419,12 @@ BLOCKS = [
         "sound": "WOOD", "light_level": 0,
         "flammable": {"spread": 5, "burn": 20, "api": "FireBlock.setFlammable(block, 5, 20)"},
         "map_color": "WOOD",
-        "render_layer": "cutout_mipped", "occludes": False, "waterlogged": False, "push_reaction": "NORMAL",
+        "render_layer": "cutout_mipped", "occludes": False, "waterlogged": False, "push_reaction": "DESTROY",
         "state_properties": {
             "facing": ["north", "east", "south", "west"],
             "half": ["lower", "upper"],
             "open": [True, False],
+            "powered": [True, False],
             "hinge": ["left", "right"],
         },
         "textures": {"bottom": f"{NS}:block/lattice_door_bottom", "top": f"{NS}:block/lattice_door_top"},
@@ -399,15 +444,15 @@ BLOCKS = [
         "state_properties": {
             "north": [True, False], "east": [True, False], "south": [True, False], "west": [True, False],
         },
-        "collision": {"height": 1.0, "unit": "格", "note": "碰撞箱 1 格高（16/16）挡路/挡怪，不能直接跳过；连接段仿栅栏向相邻栏杆/实心方块延伸"},
+        "collision": {"height": 1.0, "unit": "格", "note": "整格碰撞，高度 16/16。横档连接木栏杆、木栅栏、方向匹配的栅栏门和可连接的实心面。"},
         "textures": {"top": f"{NS}:block/wooden_railing_top", "side": f"{NS}:block/wooden_railing_side"},
         "drops": "自身 ×1（空手也掉落）",
-        "recipe": "有序 2×3：两侧木棍 ×6 + 中列 #minecraft:planks ×3 → 3",
-        "notes": "与原生栅栏配方形状对调（栅栏两侧木板、中列木棍），不撞配方。",
+        "recipe": "有序 3×3：两侧木棍 ×6 + 中列 #minecraft:planks ×3 → 3",
+        "notes": "使用三行材料，避开原版两行的栅栏门配方。",
     },
     {
         "id": "stone_plinth", "zh_cn": "柱础", "en_us": "Stone Plinth", "batch": 2,
-        "block_class": "SlabBlock（type = bottom/top/double 三态：贴地 / 倒贴天花板 / 叠成整块）",
+        "block_class": "PlinthSlabBlock（type = bottom/top/double 三态：贴地 / 倒贴天花板 / 叠成整块）",
         "hardness": 1.5, "explosion_resistance": 6.0,
         "tool": {"preferred": "pickaxe", "mineable_tag": "minecraft:mineable/pickaxe", "requires_correct_tool_for_drops": True, "needs_stone_tool": False},
         "sound": "STONE", "light_level": 0,
@@ -477,4 +522,4 @@ w("方块属性.json", {
     "blocks": BLOCKS,
 })
 
-print("ok:", len(RECIPES), "recipes,", len(LOOT), "loot,", len(TAGS), "tags")
+print("ok:", len(RECIPES), "recipes and unlocks,", len(LOOT), "loot,", len(TAGS), "block tags,", len(ITEM_TAGS), "item tags")

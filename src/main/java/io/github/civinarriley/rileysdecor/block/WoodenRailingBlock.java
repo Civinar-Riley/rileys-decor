@@ -3,10 +3,12 @@ package io.github.civinarriley.rileysdecor.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,9 +23,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * 木栏杆（四向连接、细杆视觉、1 格高挡路）。
  * <ul>
  *   <li>状态：仅 north / east / south / west 四个连接布尔值（不含 waterlogged）。</li>
- *   <li>外观形状：中央立柱 4×4 全高 + 各连接方向 4×4 截面、y 6..10 的横臂。</li>
- *   <li>碰撞形状：始终为整格 {@link Shapes#block()} —— 实体无法从栏杆格穿过或跳过，等同 1 格高墙体。</li>
- *   <li>连接规则：同为本方块，或邻居朝向本方的面为完整实心面。</li>
+ *   <li>选取和视线形状：中央立柱与两道横档，对齐栅栏模型。</li>
+ *   <li>实体碰撞：始终为一格高的完整方块。</li>
+ *   <li>连接木栅栏、方向匹配的栅栏门和可连接的实心面。</li>
  * </ul>
  */
 public class WoodenRailingBlock extends Block {
@@ -35,10 +37,14 @@ public class WoodenRailingBlock extends Block {
     public static final BooleanProperty WEST = BlockStateProperties.WEST;
 
     private static final VoxelShape POST = Block.box(6.0D, 0.0D, 6.0D, 10.0D, 16.0D, 10.0D);
-    private static final VoxelShape ARM_NORTH = Block.box(6.0D, 6.0D, 0.0D, 10.0D, 10.0D, 8.0D);
-    private static final VoxelShape ARM_EAST = Block.box(8.0D, 6.0D, 6.0D, 16.0D, 10.0D, 10.0D);
-    private static final VoxelShape ARM_SOUTH = Block.box(6.0D, 6.0D, 8.0D, 10.0D, 10.0D, 16.0D);
-    private static final VoxelShape ARM_WEST = Block.box(0.0D, 6.0D, 6.0D, 8.0D, 10.0D, 10.0D);
+    private static final VoxelShape ARM_NORTH = rails(7, 0, 9, 6);
+    private static final VoxelShape ARM_EAST = rails(10, 7, 16, 9);
+    private static final VoxelShape ARM_SOUTH = rails(7, 10, 9, 16);
+    private static final VoxelShape ARM_WEST = rails(0, 7, 6, 9);
+
+    private static VoxelShape rails(int x1, int z1, int x2, int z2) {
+        return Shapes.or(Block.box(x1, 6, z1, x2, 9, z2), Block.box(x1, 12, z1, x2, 15, z2));
+    }
 
     /** 以 north=1, east=2, south=4, west=8 的位掩码缓存 16 种视觉形状。 */
     private static final VoxelShape[] SHAPES = new VoxelShape[16];
@@ -88,7 +94,11 @@ public class WoodenRailingBlock extends Block {
     }
 
     private boolean connectsTo(BlockState neighborState, BlockGetter level, BlockPos neighborPos, Direction neighborFaceTowardUs) {
-        return neighborState.is(this) || neighborState.isFaceSturdy(level, neighborPos, neighborFaceTowardUs);
+        if (neighborState.getBlock() instanceof FenceGateBlock) {
+            return FenceGateBlock.connectsToDirection(neighborState, neighborFaceTowardUs);
+        }
+        return neighborState.is(this) || neighborState.is(BlockTags.WOODEN_FENCES)
+                || (!isExceptionForConnection(neighborState) && neighborState.isFaceSturdy(level, neighborPos, neighborFaceTowardUs));
     }
 
     @Override
@@ -117,6 +127,16 @@ public class WoodenRailingBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPES[mask(state)];
+    }
+
+    @Override
+    protected VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return getShape(state, level, pos, context);
+    }
+
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         return SHAPES[mask(state)];
     }
 

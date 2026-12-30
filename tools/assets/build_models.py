@@ -220,27 +220,11 @@ block_model("wooden_railing_post", {
     }],
 })
 
-# 木栏杆：横臂（默认朝北，y 6..10 折中高度；其余方向由方块状态旋转）
+# 两道横档与原版木栅栏、栅栏门和背包图标对齐，避免横臂和立柱的面重叠闪烁。
 block_model("wooden_railing_arm", {
-    "parent": "minecraft:block/block",
+    "parent": "minecraft:block/fence_side",
     "render_type": "cutout_mipped",
-    "textures": {
-        "particle": tex("wooden_railing_side"),
-        "side": tex("wooden_railing_side"),
-        "top": tex("wooden_railing_top"),
-    },
-    "elements": [{
-        "from": [6, 6, 0],
-        "to": [10, 10, 8],
-        "faces": {
-            "down": {"uv": [6, 6, 10, 14], "texture": "#top"},
-            "up": {"uv": [6, 6, 10, 14], "texture": "#top"},
-            "north": {"uv": [6, 6, 10, 10], "texture": "#side", "cullface": "north"},
-            "south": {"uv": [6, 6, 10, 10], "texture": "#side"},
-            "west": {"uv": [0, 6, 8, 10], "texture": "#side"},
-            "east": {"uv": [0, 6, 8, 10], "texture": "#side"},
-        },
-    }],
+    "textures": {"texture": tex("wooden_railing_side")},
 })
 
 # 柱础：整块 + 下半砖 + 上半砖

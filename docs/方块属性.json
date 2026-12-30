@@ -75,7 +75,7 @@
       "zh_cn": "木格窗",
       "en_us": "Lattice Window",
       "batch": 1,
-      "block_class": "Block（noOcclusion，cutout_mipped）",
+      "block_class": "TransparentBlock（noOcclusion，cutout_mipped）",
       "hardness": 2.0,
       "explosion_resistance": 3.0,
       "tool": {
@@ -233,7 +233,7 @@
       "render_layer": "cutout_mipped",
       "occludes": false,
       "waterlogged": false,
-      "push_reaction": "NORMAL",
+      "push_reaction": "DESTROY",
       "state_properties": {
         "facing": [
           "north",
@@ -246,6 +246,10 @@
           "upper"
         ],
         "open": [
+          true,
+          false
+        ],
+        "powered": [
           true,
           false
         ],
@@ -309,22 +313,22 @@
       "collision": {
         "height": 1.0,
         "unit": "格",
-        "note": "碰撞箱 1 格高（16/16）挡路/挡怪，不能直接跳过；连接段仿栅栏向相邻栏杆/实心方块延伸"
+        "note": "整格碰撞，高度 16/16。横档连接木栏杆、木栅栏、方向匹配的栅栏门和可连接的实心面。"
       },
       "textures": {
         "top": "rileys_decor:block/wooden_railing_top",
         "side": "rileys_decor:block/wooden_railing_side"
       },
       "drops": "自身 ×1（空手也掉落）",
-      "recipe": "有序 2×3：两侧木棍 ×6 + 中列 #minecraft:planks ×3 → 3",
-      "notes": "与原生栅栏配方形状对调（栅栏两侧木板、中列木棍），不撞配方。"
+      "recipe": "有序 3×3：两侧木棍 ×6 + 中列 #minecraft:planks ×3 → 3",
+      "notes": "使用三行材料，避开原版两行的栅栏门配方。"
     },
     {
       "id": "stone_plinth",
       "zh_cn": "柱础",
       "en_us": "Stone Plinth",
       "batch": 2,
-      "block_class": "SlabBlock（type = bottom/top/double 三态：贴地 / 倒贴天花板 / 叠成整块）",
+      "block_class": "PlinthSlabBlock（type = bottom/top/double 三态：贴地 / 倒贴天花板 / 叠成整块）",
       "hardness": 1.5,
       "explosion_resistance": 6.0,
       "tool": {

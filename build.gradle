@@ -8,34 +8,47 @@ version = mod_version
 base.archivesName = 'rileys-decor-1.21.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    gametest { compileClasspath += sourceSets.main.output }
+}
+
 neoForge {
     version = neo_version
+    addModdingDependenciesTo sourceSets.gametest
+    mods {
+        rileys_decor { sourceSet sourceSets.main }
+        decorWithTests {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
     runs {
         client {
             client()
+            loadedMods = [neoForge.mods.rileys_decor]
             gameDirectory = file('runClient')
         }
         server {
             server()
+            loadedMods = [neoForge.mods.rileys_decor]
             gameDirectory = file('runServer')
             programArgument '--nogui'
         }
         gameTestServer {
             type = 'gameTestServer'
+            loadedMods = [neoForge.mods.decorWithTests]
             gameDirectory = file('runTests')
             systemProperty 'neoforge.enabledGameTestNamespaces', 'rileys_decor'
         }
-    }
-    mods {
-        rileys_decor { sourceSet sourceSets.main }
     }
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 processResources {
-    inputs.property 'version', project.version
-    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+    def modVersion = project.version
+    inputs.property 'version', modVersion
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: modVersion) }
 }
 
 jar {

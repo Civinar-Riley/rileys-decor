@@ -173,17 +173,12 @@ def copper_lantern_side():
         for c in range(2, 14):
             if g[r][c] in "yYGOo":
                 g[r][c] = "2" if r in (5, 9) else "1"
-    # 格棂内缘压暗，灯芯更透
+    # 同一格像素只压暗一次。中心 2×2 四角都紧贴两条格棂，保留灯芯高光。
     for r in range(2, 14):
         for c in range(2, 14):
-            if g[r][c] in "yYGO":
-                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    rr, cc = r + dr, c + dc
-                    if 2 <= rr < 14 and 2 <= cc < 14 and g[rr][cc] in "12":
-                        if g[r][c] in "Yy":
-                            g[r][c] = "G"
-                        elif g[r][c] == "G":
-                            g[r][c] = "O"
+            if g[r][c] in "YG" and any(g[r + dr][c + dc] in "12"
+                                        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                g[r][c] = "G" if g[r][c] == "Y" else "O"
 
     # 外框 2px
     for i in range(16):
