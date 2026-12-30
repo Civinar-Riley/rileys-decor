@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=south,left=false,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_single_lower"
+    },
+    "facing=west,left=false,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_single_lower",
+      "y": 90
+    },
+    "facing=north,left=false,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_single_lower",
+      "y": 180
+    },
+    "facing=east,left=false,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_single_lower",
+      "y": 270
+    },
+    "facing=south,left=false,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_single_upper"
+    },
+    "facing=west,left=false,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_single_upper",
+      "y": 90
+    },
+    "facing=north,left=false,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_single_upper",
+      "y": 180
+    },
+    "facing=east,left=false,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_single_upper",
+      "y": 270
+    },
+    "facing=south,left=false,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_start_lower"
+    },
+    "facing=west,left=false,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_start_lower",
+      "y": 90
+    },
+    "facing=north,left=false,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_start_lower",
+      "y": 180
+    },
+    "facing=east,left=false,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_start_lower",
+      "y": 270
+    },
+    "facing=south,left=false,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_start_upper"
+    },
+    "facing=west,left=false,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_start_upper",
+      "y": 90
+    },
+    "facing=north,left=false,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_start_upper",
+      "y": 180
+    },
+    "facing=east,left=false,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_start_upper",
+      "y": 270
+    },
+    "facing=south,left=true,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_middle_lower"
+    },
+    "facing=west,left=true,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_middle_lower",
+      "y": 90
+    },
+    "facing=north,left=true,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_middle_lower",
+      "y": 180
+    },
+    "facing=east,left=true,right=true,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_middle_lower",
+      "y": 270
+    },
+    "facing=south,left=true,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_middle_upper"
+    },
+    "facing=west,left=true,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_middle_upper",
+      "y": 90
+    },
+    "facing=north,left=true,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_middle_upper",
+      "y": 180
+    },
+    "facing=east,left=true,right=true,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_middle_upper",
+      "y": 270
+    },
+    "facing=south,left=true,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_end_lower"
+    },
+    "facing=west,left=true,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_end_lower",
+      "y": 90
+    },
+    "facing=north,left=true,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_end_lower",
+      "y": 180
+    },
+    "facing=east,left=true,right=false,half=lower": {
+      "model": "rileys_decor:block/mountain_screen_end_lower",
+      "y": 270
+    },
+    "facing=south,left=true,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_end_upper"
+    },
+    "facing=west,left=true,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_end_upper",
+      "y": 90
+    },
+    "facing=north,left=true,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_end_upper",
+      "y": 180
+    },
+    "facing=east,left=true,right=false,half=upper": {
+      "model": "rileys_decor:block/mountain_screen_end_upper",
+      "y": 270
+    }
+  }
+}

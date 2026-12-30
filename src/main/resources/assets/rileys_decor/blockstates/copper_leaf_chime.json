@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "rileys_decor:block/copper_leaf_chime"
+    },
+    "facing=west": {
+      "model": "rileys_decor:block/copper_leaf_chime",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rileys_decor:block/copper_leaf_chime",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "rileys_decor:block/copper_leaf_chime",
+      "y": 270
+    }
+  }
+}

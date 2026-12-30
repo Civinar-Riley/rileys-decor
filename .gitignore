@@ -9,3 +9,5 @@ releases/
 .classpath
 .project
 .local/
+__pycache__/
+*.pyc

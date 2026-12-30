@@ -4,6 +4,10 @@
     "rileys_decor:lattice_window",
     "rileys_decor:wooden_crate",
     "rileys_decor:lattice_door",
-    "rileys_decor:wooden_railing"
+    "rileys_decor:wooden_railing",
+    "rileys_decor:cloud_bracket",
+    "rileys_decor:bamboo_blind",
+    "rileys_decor:mortise_bench",
+    "rileys_decor:mountain_screen"
   ]
 }

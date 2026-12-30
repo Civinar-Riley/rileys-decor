@@ -8,6 +8,8 @@
 import json
 import os
 
+import porch_models
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "rileys_decor")
@@ -306,6 +308,9 @@ item_model("wooden_railing", {
     "parent": "minecraft:block/fence_inventory",
     "textures": {"texture": tex("wooden_railing_side")},
 })
+
+# 檐下小坐：立体雕刻、连接变体、配套的 16×16 贴图和物品模型。
+porch_models.generate(ASSETS, blockstate, block_model, item_model)
 
 print("ok: blockstates=%d block_models=%d item_models=%d" % (
     len(os.listdir(BS_DIR)), len(os.listdir(BLOCK_MODELS)), len(os.listdir(ITEM_MODELS))))

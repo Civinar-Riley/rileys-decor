@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "rileys_decor:block/cloud_bracket",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "rileys_decor:block/cloud_bracket",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "rileys_decor:block/cloud_bracket",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "rileys_decor:block/cloud_bracket"
+    }
+  }
+}

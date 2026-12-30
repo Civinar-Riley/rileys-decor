@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "rileys_decor:block/water_lily_basin"
+    },
+    "facing=west": {
+      "model": "rileys_decor:block/water_lily_basin",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rileys_decor:block/water_lily_basin",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "rileys_decor:block/water_lily_basin",
+      "y": 270
+    }
+  }
+}

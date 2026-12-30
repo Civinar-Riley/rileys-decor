@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rileys_decor:blocks/water_lily_basin",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rileys_decor:water_lily_basin"
+        }
+      ]
+    }
+  ]
+}

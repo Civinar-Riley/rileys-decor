@@ -484,6 +484,270 @@
       "drops": "type=double 掉 2 个，其余掉 1 个（战利品表已实现）",
       "recipe": "有序 1×3：回纹石砖 ×3 → 6；切石机：回纹石砖 ×1 → 2",
       "notes": "复用回纹石砖贴图，不新增贴图；模型用原版 slab 模板。"
+    },
+    {
+      "id": "cloud_bracket",
+      "zh_cn": "云头雀替",
+      "en_us": "Cloud Bracket",
+      "batch": 3,
+      "block_class": "CloudBracketBlock",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "light_level": 0,
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "DESTROY",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ]
+      },
+      "collision": true,
+      "textures": {
+        "front": "rileys_decor:block/cloud_bracket_front"
+      },
+      "drops": "自身 ×1（空手也掉落）",
+      "recipe": "木板 ×5、铜锭 ×1 → 2",
+      "notes": "贴柱或挂梁，facing 为伸出方向。"
+    },
+    {
+      "id": "copper_leaf_chime",
+      "zh_cn": "铜叶风铃",
+      "en_us": "Copper Leaf Wind Chime",
+      "batch": 3,
+      "block_class": "CopperLeafChimeBlock",
+      "hardness": 3.0,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": true
+      },
+      "sound": "COPPER",
+      "flammable": false,
+      "map_color": "COLOR_ORANGE",
+      "light_level": 0,
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "DESTROY",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ]
+      },
+      "collision": false,
+      "textures": {
+        "front": "rileys_decor:block/copper_leaf_chime_front"
+      },
+      "drops": "自身 ×1（石镐及以上才掉落）",
+      "recipe": "线 ×1、铜锭 ×3、红色染料 ×1 → 2",
+      "notes": "挂在梁底或锁链下方，静音。"
+    },
+    {
+      "id": "bamboo_blind",
+      "zh_cn": "半卷竹帘",
+      "en_us": "Half-Rolled Bamboo Blind",
+      "batch": 3,
+      "block_class": "BambooBlindBlock",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "light_level": 0,
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "DESTROY",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ]
+      },
+      "collision": false,
+      "textures": {
+        "front": "rileys_decor:block/bamboo_blind_front"
+      },
+      "drops": "自身 ×1（空手也掉落）",
+      "recipe": "竹子 ×6、线 ×2 → 2",
+      "notes": "固定半卷，从梁底垂下 12 像素。"
+    },
+    {
+      "id": "mortise_bench",
+      "zh_cn": "榫接长凳",
+      "en_us": "Mortise and Tenon Bench",
+      "batch": 3,
+      "block_class": "MortiseBenchBlock",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "light_level": 0,
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "left": [
+          true,
+          false
+        ],
+        "right": [
+          true,
+          false
+        ]
+      },
+      "collision": true,
+      "textures": {
+        "front": "rileys_decor:block/mortise_bench_front"
+      },
+      "drops": "自身 ×1（空手也掉落）",
+      "recipe": "木板 ×3、木棍 ×2、铜锭 ×1 → 2",
+      "notes": "同向并排时共用一副凳脚，坐板高半格。"
+    },
+    {
+      "id": "water_lily_basin",
+      "zh_cn": "睡莲石钵",
+      "en_us": "Water Lily Basin",
+      "batch": 3,
+      "block_class": "WaterLilyBasinBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "flammable": false,
+      "map_color": "STONE",
+      "light_level": 0,
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ]
+      },
+      "collision": true,
+      "textures": {
+        "front": "rileys_decor:block/water_lily_basin_front"
+      },
+      "drops": "自身 ×1（任意镐即可掉落）",
+      "recipe": "睡莲 ×1、粉红色染料 ×1、水桶 ×1、石砖 ×5 → 1（返还桶）",
+      "notes": "花随朝向旋转，水面固定，碰撞至钵沿。"
+    },
+    {
+      "id": "mountain_screen",
+      "zh_cn": "远山屏风",
+      "en_us": "Distant Mountains Screen",
+      "batch": 3,
+      "block_class": "MountainScreenBlock",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "light_level": 0,
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "DESTROY",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "left": [
+          true,
+          false
+        ],
+        "right": [
+          true,
+          false
+        ],
+        "half": [
+          "lower",
+          "upper"
+        ]
+      },
+      "collision": true,
+      "textures": {
+        "front": "rileys_decor:block/mountain_screen_front"
+      },
+      "drops": "自身 ×1（仅下半扇掉落）",
+      "recipe": "木板 ×4、纸 ×1、墨囊 ×1、木棍 ×2 → 3",
+      "notes": "每扇两格高，单幅日出，右端松崖，中间行舟。"
     }
   ]
 }

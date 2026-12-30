@@ -1,0 +1,22 @@
+{
+  "parent": "rileys_decor:block/cloud_bracket",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        -23,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ]
+    }
+  }
+}

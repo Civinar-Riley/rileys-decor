@@ -20,7 +20,7 @@ def w(rel, obj):
     else:
         path = os.path.join(DOCS, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
@@ -51,7 +51,7 @@ def stonecut(ingredient, result, count):
     }
 
 
-# ---------------------------------------------------------------- 配方（16 条：12 有序 + 4 切石机）
+# ---------------------------------------------------------------- 配方（18 有序 + 4 切石机）
 RECIPES = {
     # ===== 第一批 =====
     "copper_lantern.json": shaped(
@@ -131,6 +131,35 @@ RECIPES = {
     ),
     "meander_stone_bricks_stairs_from_stonecutting.json": stonecut(f"{NS}:meander_stone_bricks", "meander_stone_bricks_stairs", 1),
     "meander_stone_bricks_slab_from_stonecutting.json": stonecut(f"{NS}:meander_stone_bricks", "meander_stone_bricks_slab", 2),
+    # ===== 第三批 =====
+    "cloud_bracket.json": shaped(
+        "building", ["PPP", "PC ", "P  "],
+        {"P": tag("minecraft:planks"), "C": item("minecraft:copper_ingot")}, "cloud_bracket", 2,
+    ),
+    "copper_leaf_chime.json": shaped(
+        "building", [" S ", "CCC", " R "],
+        {"S": item("minecraft:string"), "C": item("minecraft:copper_ingot"), "R": item("minecraft:red_dye")},
+        "copper_leaf_chime", 2,
+    ),
+    "bamboo_blind.json": shaped(
+        "building", ["BBB", "S S", "BBB"],
+        {"B": item("minecraft:bamboo"), "S": item("minecraft:string")}, "bamboo_blind", 2,
+    ),
+    "mortise_bench.json": shaped(
+        "building", ["PPP", "SCS"],
+        {"P": tag("minecraft:planks"), "S": item("minecraft:stick"), "C": item("minecraft:copper_ingot")},
+        "mortise_bench", 2,
+    ),
+    "water_lily_basin.json": shaped(
+        "building", [" LP", "SWS", "SSS"],
+        {"L": item("minecraft:lily_pad"), "P": item("minecraft:pink_dye"),
+         "S": item("minecraft:stone_bricks"), "W": item("minecraft:water_bucket")}, "water_lily_basin", 1,
+    ),
+    "mountain_screen.json": shaped(
+        "building", ["PAP", "PIP", "S S"],
+        {"P": tag("minecraft:planks"), "A": item("minecraft:paper"),
+         "I": item("minecraft:ink_sac"), "S": item("minecraft:stick")}, "mountain_screen", 3,
+    ),
 }
 
 # 每个成品的主要原料。切石机与工作台使用相同的解锁条件。
@@ -147,6 +176,12 @@ UNLOCK_MATERIAL = {
     "meander_stone_bricks": f"{NS}:carved_pillar",
     "meander_stone_bricks_stairs": f"{NS}:meander_stone_bricks",
     "meander_stone_bricks_slab": f"{NS}:meander_stone_bricks",
+    "cloud_bracket": "#minecraft:planks",
+    "copper_leaf_chime": "minecraft:copper_ingot",
+    "bamboo_blind": "minecraft:bamboo",
+    "mortise_bench": "#minecraft:planks",
+    "water_lily_basin": "minecraft:lily_pad",
+    "mountain_screen": "minecraft:paper",
 }
 
 
@@ -176,7 +211,7 @@ for name, data in RECIPES.items():
     w(os.path.join("data", NS, "advancement", "recipes", category, name), recipe_unlock(recipe_id, material))
 
 
-# ---------------------------------------------------------------- 战利品表（12 个方块）
+# ---------------------------------------------------------------- 战利品表
 def loot_self(block):
     return {
         "type": "minecraft:block",
@@ -192,7 +227,7 @@ def loot_self(block):
     }
 
 
-def loot_door(block):
+def loot_lower_half(block):
     return {
         "type": "minecraft:block",
         "random_sequence": f"{NS}:blocks/{block}",
@@ -261,12 +296,18 @@ LOOT = {
     "carved_pillar": loot_self("carved_pillar"),
     "wooden_crate": loot_self("wooden_crate"),
     "copper_brick": loot_self("copper_brick"),
-    "lattice_door": loot_door("lattice_door"),
+    "lattice_door": loot_lower_half("lattice_door"),
     "wooden_railing": loot_self("wooden_railing"),
     "stone_plinth": loot_slab("stone_plinth"),
     "meander_stone_bricks": loot_self("meander_stone_bricks"),
     "meander_stone_bricks_stairs": loot_self("meander_stone_bricks_stairs"),
     "meander_stone_bricks_slab": loot_slab("meander_stone_bricks_slab"),
+    "cloud_bracket": loot_self("cloud_bracket"),
+    "copper_leaf_chime": loot_self("copper_leaf_chime"),
+    "bamboo_blind": loot_self("bamboo_blind"),
+    "mortise_bench": loot_self("mortise_bench"),
+    "water_lily_basin": loot_self("water_lily_basin"),
+    "mountain_screen": loot_lower_half("mountain_screen"),
 }
 for block, data in LOOT.items():
     w(os.path.join("data", NS, "loot_table", "blocks", block + ".json"), data)
@@ -279,9 +320,11 @@ def btag(values):
 
 TAGS = {
     "mineable/pickaxe": ["copper_lantern", "stone_lantern", "carved_pillar", "copper_brick",
-                         "stone_plinth", "meander_stone_bricks", "meander_stone_bricks_stairs", "meander_stone_bricks_slab"],
-    "mineable/axe": ["lattice_window", "wooden_crate", "lattice_door", "wooden_railing"],
-    "needs_stone_tool": ["copper_lantern", "copper_brick"],
+                         "stone_plinth", "meander_stone_bricks", "meander_stone_bricks_stairs", "meander_stone_bricks_slab",
+                         "copper_leaf_chime", "water_lily_basin"],
+    "mineable/axe": ["lattice_window", "wooden_crate", "lattice_door", "wooden_railing",
+                     "cloud_bracket", "bamboo_blind", "mortise_bench", "mountain_screen"],
+    "needs_stone_tool": ["copper_lantern", "copper_brick", "copper_leaf_chime"],
     "doors": ["lattice_door"],
     "wooden_doors": ["lattice_door"],
     "fences": ["wooden_railing"],
@@ -312,6 +355,12 @@ NAMES = [
     ("meander_stone_bricks", "回纹石砖", "Meander Stone Bricks"),
     ("meander_stone_bricks_stairs", "回纹石砖楼梯", "Meander Stone Brick Stairs"),
     ("meander_stone_bricks_slab", "回纹石砖台阶", "Meander Stone Brick Slab"),
+    ("cloud_bracket", "云头雀替", "Cloud Bracket"),
+    ("copper_leaf_chime", "铜叶风铃", "Copper Leaf Wind Chime"),
+    ("bamboo_blind", "半卷竹帘", "Half-Rolled Bamboo Blind"),
+    ("mortise_bench", "榫接长凳", "Mortise and Tenon Bench"),
+    ("water_lily_basin", "睡莲石钵", "Water Lily Basin"),
+    ("mountain_screen", "远山屏风", "Distant Mountains Screen"),
 ]
 w(os.path.join("assets", NS, "lang", "zh_cn.json"), {f"block.{NS}.{i}": zh for i, zh, _ in NAMES})
 w(os.path.join("assets", NS, "lang", "en_us.json"), {f"block.{NS}.{i}": en for i, _, en in NAMES})
@@ -512,6 +561,39 @@ BLOCKS = [
         "notes": "复用回纹石砖贴图，不新增贴图；模型用原版 slab 模板。",
     },
 ]
+
+# 第三批的材质、工具和可燃性沿用同材质的首批方块。
+def porch_block(block, material, recipe, notes, *, joined=False, double=False, hanging=False, collision=True):
+    template = next(b for b in BLOCKS if b["id"] == material)
+    _, zh, en = next(entry for entry in NAMES if entry[0] == block)
+    states = {"facing": ["north", "east", "south", "west"]}
+    if joined:
+        states.update(left=[True, False], right=[True, False])
+    if double:
+        states["half"] = ["lower", "upper"]
+    BLOCKS.append({
+        "id": block, "zh_cn": zh, "en_us": en, "batch": 3,
+        "block_class": "".join(word.title() for word in block.split("_")) + "Block",
+        **{k: template[k] for k in ("hardness", "explosion_resistance", "tool", "sound", "flammable", "map_color")},
+        "light_level": 0, "render_layer": "solid", "occludes": False, "waterlogged": False,
+        "push_reaction": "DESTROY" if hanging or double else "NORMAL", "state_properties": states,
+        "collision": collision, "textures": {"front": f"{NS}:block/{block}_front"},
+        "drops": "自身 ×1（仅下半扇掉落）" if double else template["drops"], "recipe": recipe, "notes": notes,
+    })
+
+
+porch_block("cloud_bracket", "lattice_window", "木板 ×5、铜锭 ×1 → 2",
+            "贴柱或挂梁，facing 为伸出方向。", hanging=True)
+porch_block("copper_leaf_chime", "copper_lantern", "线 ×1、铜锭 ×3、红色染料 ×1 → 2",
+            "挂在梁底或锁链下方，静音。", hanging=True, collision=False)
+porch_block("bamboo_blind", "lattice_window", "竹子 ×6、线 ×2 → 2",
+            "固定半卷，从梁底垂下 12 像素。", hanging=True, collision=False)
+porch_block("mortise_bench", "lattice_window", "木板 ×3、木棍 ×2、铜锭 ×1 → 2",
+            "同向并排时共用一副凳脚，坐板高半格。", joined=True)
+porch_block("water_lily_basin", "carved_pillar", "睡莲 ×1、粉红色染料 ×1、水桶 ×1、石砖 ×5 → 1（返还桶）",
+            "花随朝向旋转，水面固定，碰撞至钵沿。")
+porch_block("mountain_screen", "lattice_window", "木板 ×4、纸 ×1、墨囊 ×1、木棍 ×2 → 3",
+            "每扇两格高，单幅日出，右端松崖，中间行舟。", joined=True, double=True)
 
 w("方块属性.json", {
     "mod": {

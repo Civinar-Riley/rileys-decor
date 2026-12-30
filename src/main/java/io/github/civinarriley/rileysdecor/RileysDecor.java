@@ -12,8 +12,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
  * Riley's Décor / 莱利的装饰模组 —— 主入口。
- * 12 个装饰方块：6 个首批（铜绿宫灯、石灯笼、木格窗、雕纹石柱、木箱、铜绿雕砖）
- * + 6 个第二批（木格门、木栏杆、柱础、回纹石砖、回纹石砖楼梯、回纹石砖台阶）。
  */
 @Mod(RileysDecor.ID)
 public final class RileysDecor {
@@ -41,6 +39,10 @@ public final class RileysDecor {
             fire.setFlammable(ModBlocks.WOODEN_CRATE.get(), 5, 20);
             fire.setFlammable(ModBlocks.LATTICE_DOOR.get(), 5, 20);
             fire.setFlammable(ModBlocks.WOODEN_RAILING.get(), 5, 20);
+            fire.setFlammable(ModBlocks.CLOUD_BRACKET.get(), 5, 20);
+            fire.setFlammable(ModBlocks.BAMBOO_BLIND.get(), 5, 20);
+            fire.setFlammable(ModBlocks.MORTISE_BENCH.get(), 5, 20);
+            fire.setFlammable(ModBlocks.MOUNTAIN_SCREEN.get(), 5, 20);
         });
     }
 }

@@ -1,0 +1,22 @@
+{
+  "parent": "rileys_decor:block/bamboo_blind",
+  "display": {
+    "gui": {
+      "rotation": [
+        17,
+        -23,
+        0
+      ],
+      "translation": [
+        0,
+        -1.6,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    }
+  }
+}

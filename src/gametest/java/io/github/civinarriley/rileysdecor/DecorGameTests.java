@@ -53,20 +53,20 @@ import static io.github.civinarriley.rileysdecor.ModBlocks.*;
 public final class DecorGameTests {
     private static final BlockPos POS = new BlockPos(3, 2, 3);
 
-    private static ServerPlayer survival(GameTestHelper test) {
+    static ServerPlayer survival(GameTestHelper test) {
         ServerPlayer player = new FakePlayer(test.getLevel(), new GameProfile(UUID.randomUUID(), "DecorTest"));
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(test.absolutePos(POS.south(2)).getCenter());
         return player;
     }
 
-    private static InteractionResult use(GameTestHelper test, ServerPlayer player, BlockPos pos, Direction face) {
+    static InteractionResult use(GameTestHelper test, ServerPlayer player, BlockPos pos, Direction face) {
         BlockPos world = test.absolutePos(pos);
         var hit = new BlockHitResult(world.getCenter().relative(face, 0.5), face, world, false);
         return player.gameMode.useItemOn(player, test.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
     }
 
-    private static void mine(GameTestHelper test, ServerPlayer player, BlockPos pos, Item tool, Block block, int count) {
+    static void mine(GameTestHelper test, ServerPlayer player, BlockPos pos, Item tool, Block block, int count) {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
         test.assertTrue(player.gameMode.destroyBlock(test.absolutePos(pos)), "Could not break " + block);
         test.assertBlockNotPresent(block, pos);
@@ -77,7 +77,8 @@ public final class DecorGameTests {
     public static void stoneNeedsPickaxe(GameTestHelper test) {
         ServerPlayer player = survival(test);
         for (Block block : List.of(STONE_LANTERN.get(), CARVED_PILLAR.get(), STONE_PLINTH.get(),
-                MEANDER_STONE_BRICKS.get(), MEANDER_STONE_BRICKS_STAIRS.get(), MEANDER_STONE_BRICKS_SLAB.get())) {
+                MEANDER_STONE_BRICKS.get(), MEANDER_STONE_BRICKS_STAIRS.get(), MEANDER_STONE_BRICKS_SLAB.get(),
+                WATER_LILY_BASIN.get())) {
             for (Item tool : List.of(Items.AIR, Items.IRON_AXE, Items.WOODEN_PICKAXE)) {
                 test.setBlock(POS, block);
                 mine(test, player, POS, tool, block, tool == Items.WOODEN_PICKAXE ? 1 : 0);
@@ -89,13 +90,15 @@ public final class DecorGameTests {
     @GameTest(template = "empty")
     public static void copperAndWoodDrops(GameTestHelper test) {
         ServerPlayer player = survival(test);
-        for (Block block : List.of(COPPER_LANTERN.get(), COPPER_BRICK.get())) {
+        test.setBlock(POS.above(), Blocks.STONE);
+        for (Block block : List.of(COPPER_LANTERN.get(), COPPER_BRICK.get(), COPPER_LEAF_CHIME.get())) {
             for (Item tool : List.of(Items.AIR, Items.WOODEN_PICKAXE, Items.GOLDEN_PICKAXE, Items.STONE_PICKAXE)) {
                 test.setBlock(POS, block);
                 mine(test, player, POS, tool, block, tool == Items.STONE_PICKAXE ? 1 : 0);
             }
         }
-        for (Block block : List.of(LATTICE_WINDOW.get(), WOODEN_CRATE.get(), WOODEN_RAILING.get())) {
+        for (Block block : List.of(LATTICE_WINDOW.get(), WOODEN_CRATE.get(), WOODEN_RAILING.get(),
+                CLOUD_BRACKET.get(), BAMBOO_BLIND.get(), MORTISE_BENCH.get())) {
             test.setBlock(POS, block);
             mine(test, player, POS, Items.AIR, block, 1);
         }
@@ -342,6 +345,11 @@ public final class DecorGameTests {
             craft(test, WOODEN_RAILING.get(), 3, 3, s,p,s, s,p,s, s,p,s);
             craft(test, WOODEN_CRATE.get(), 2, 3, p,p,p, s,Items.AIR,s, p,p,p);
             craft(test, LATTICE_WINDOW.get(), 4, 3, p,s,p, s,Items.AIR,s, p,s,p);
+            Item c = Items.COPPER_INGOT, a = Items.AIR;
+            craft(test, CLOUD_BRACKET.get(), 2, 3, p,p,p, p,c,a, p,a,a);
+            craft(test, CLOUD_BRACKET.get(), 2, 3, p,p,p, a,c,p, a,a,p);
+            craft(test, MORTISE_BENCH.get(), 2, 3, p,p,p, s,c,s);
+            craft(test, MOUNTAIN_SCREEN.get(), 3, 3, p,Items.PAPER,p, p,Items.INK_SAC,p, s,a,s);
         }
         Item oak = Items.OAK_PLANKS;
         craft(test, Blocks.OAK_FENCE_GATE, 1, 3, s,oak,s, s,oak,s);
@@ -379,18 +387,34 @@ public final class DecorGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void courtyardRecipes(GameTestHelper test) {
+        Item a = Items.AIR, c = Items.COPPER_INGOT, b = Items.BAMBOO, s = Items.STONE_BRICKS;
+        craft(test, COPPER_LEAF_CHIME.get(), 2, 3, a,Items.STRING,a, c,c,c, a,Items.RED_DYE,a);
+        craft(test, BAMBOO_BLIND.get(), 2, 3, b,b,b, Items.STRING,a,Items.STRING, b,b,b);
+        Item[] basin = {a,Items.LILY_PAD,Items.PINK_DYE, s,Items.WATER_BUCKET,s, s,s,s};
+        craft(test, WATER_LILY_BASIN.get(), 1, 3, basin);
+        var grid = CraftingInput.of(3, 3, Arrays.stream(basin).map(ItemStack::new).toList());
+        var level = test.getLevel();
+        var returns = level.getRecipeManager().getRemainingItemsFor(RecipeType.CRAFTING, grid, level);
+        test.assertTrue(returns.get(4).is(Items.BUCKET) && returns.stream().mapToInt(ItemStack::getCount).sum() == 1,
+                "Basin should return one empty bucket");
+        test.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void recipeBookUnlocks(GameTestHelper test) {
         // 1.21.1 的 FakePlayer 不处理进度。用带背包监听器的服务端测试玩家验证实际解锁。
         @SuppressWarnings("removal")
         ServerPlayer player = test.makeMockServerPlayerInLevel();
         for (Item item : List.of(Items.OAK_PLANKS, Items.COPPER_INGOT, Items.STONE_BRICKS, Items.OXIDIZED_CUT_COPPER,
-                CARVED_PILLAR.get().asItem(), MEANDER_STONE_BRICKS.get().asItem())) {
+                CARVED_PILLAR.get().asItem(), MEANDER_STONE_BRICKS.get().asItem(),
+                Items.BAMBOO, Items.LILY_PAD, Items.PAPER)) {
             player.getInventory().add(new ItemStack(item));
             player.inventoryMenu.broadcastChanges();
         }
         List<ResourceLocation> recipes = test.getLevel().getRecipeManager().getRecipeIds()
                 .filter(id -> id.getNamespace().equals(RileysDecor.ID)).toList();
-        test.assertTrue(recipes.size() == 16, "Expected 16 decor recipes");
+        test.assertTrue(recipes.size() == 22, "Expected 22 decor recipes");
         var missing = recipes.stream().filter(id -> !player.getRecipeBook().contains(id)).toList();
         test.assertTrue(missing.isEmpty(), "Recipes did not unlock on ingredient pickup: " + missing);
         test.succeed();
@@ -404,7 +428,8 @@ public final class DecorGameTests {
         for (Block slab : List.of(STONE_PLINTH.get(), MEANDER_STONE_BRICKS_SLAB.get())) {
             test.assertTrue(new ItemStack(slab).is(ItemTags.SLABS), "Missing slab item tag for " + slab);
         }
-        for (Block wood : List.of(LATTICE_WINDOW.get(), LATTICE_DOOR.get(), WOODEN_RAILING.get(), WOODEN_CRATE.get())) {
+        for (Block wood : List.of(LATTICE_WINDOW.get(), LATTICE_DOOR.get(), WOODEN_RAILING.get(), WOODEN_CRATE.get(),
+                CLOUD_BRACKET.get(), BAMBOO_BLIND.get(), MORTISE_BENCH.get(), MOUNTAIN_SCREEN.get())) {
             var state = wood.defaultBlockState();
             var pos = test.absolutePos(POS);
             test.assertTrue(state.ignitedByLava(test.getLevel(), pos, Direction.UP)

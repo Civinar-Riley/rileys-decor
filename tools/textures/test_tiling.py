@@ -5,6 +5,8 @@ import unittest
 
 from PIL import Image, ImageStat
 
+from generate import TEXTURES
+
 
 BLOCKS = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rileys_decor/textures/block"
 
@@ -15,20 +17,24 @@ def read(name):
 
 
 class TilingTest(unittest.TestCase):
-    def test_no_double_dark_borders(self):
-        # 相邻两块各取一条边，比较它们与整面不透明像素的平均亮度。
-        # 允许单像素灰缝或木板缝，避免两侧同时描深色线。
+    def test_all_texture_formats(self):
         textures = sorted(BLOCKS.glob("*.png"))
-        self.assertTrue(textures, "缺少方块贴图")
+        self.assertTrue(set(TEXTURES).issubset({path.stem for path in textures}), "缺少整面贴图")
         for path in textures:
             img = read(path.stem)
             self.assertEqual(img.size, (16, 16), path.name)
-            light = img.convert("L")
             alpha = img.getchannel("A")
             self.assertTrue(all(a in (0, 255) for _, a in alpha.getcolors()), path.name)
+
+    def test_no_double_dark_borders(self):
+        # 只有整面铺贴的材质才会直接相邻。立体家具按模型 UV 在 test_porch.py 中拼接。
+        for name in TEXTURES:
+            img = read(name)
+            light = img.convert("L")
+            alpha = img.getchannel("A")
             average = ImageStat.Stat(light, mask=alpha).mean[0]
             for axis in ("左右", "上下"):
-                with self.subTest(texture=path.name, axis=axis):
+                with self.subTest(texture=name, axis=axis):
                     edges = [mean(light.getpixel((x, y)) for y in range(16)) for x in (0, 15)]
                     self.assertGreaterEqual(max(edges), average - 20, "拼接处两侧都出现整条暗边")
                 light = light.transpose(Image.Transpose.TRANSPOSE)

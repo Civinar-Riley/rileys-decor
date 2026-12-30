@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rileys_decor:blocks/mountain_screen",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rileys_decor:mountain_screen",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "rileys_decor:mountain_screen",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

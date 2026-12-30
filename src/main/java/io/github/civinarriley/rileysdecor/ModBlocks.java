@@ -1,6 +1,12 @@
 package io.github.civinarriley.rileysdecor;
 
+import io.github.civinarriley.rileysdecor.block.BambooBlindBlock;
+import io.github.civinarriley.rileysdecor.block.CloudBracketBlock;
+import io.github.civinarriley.rileysdecor.block.CopperLeafChimeBlock;
+import io.github.civinarriley.rileysdecor.block.MortiseBenchBlock;
+import io.github.civinarriley.rileysdecor.block.MountainScreenBlock;
 import io.github.civinarriley.rileysdecor.block.PlinthSlabBlock;
+import io.github.civinarriley.rileysdecor.block.WaterLilyBasinBlock;
 import io.github.civinarriley.rileysdecor.block.WoodenRailingBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
@@ -87,6 +93,26 @@ public final class ModBlocks {
     public static final DeferredBlock<SlabBlock> MEANDER_STONE_BRICKS_SLAB = register("meander_stone_bricks_slab",
             SlabBlock::new, stone(1.5F));
 
+    // 檐下小坐。依附梁柱或占两格的装饰遇活塞时整体拆下。
+    public static final DeferredBlock<CloudBracketBlock> CLOUD_BRACKET = register("cloud_bracket",
+            CloudBracketBlock::new, openworkWood().pushReaction(PushReaction.DESTROY));
+
+    public static final DeferredBlock<CopperLeafChimeBlock> COPPER_LEAF_CHIME = register("copper_leaf_chime",
+            CopperLeafChimeBlock::new, BlockBehaviour.Properties.of().strength(3.0F, 6.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE).noCollission().pushReaction(PushReaction.DESTROY));
+
+    public static final DeferredBlock<BambooBlindBlock> BAMBOO_BLIND = register("bamboo_blind",
+            BambooBlindBlock::new, openworkWood().noCollission().pushReaction(PushReaction.DESTROY));
+
+    public static final DeferredBlock<MortiseBenchBlock> MORTISE_BENCH = register("mortise_bench",
+            MortiseBenchBlock::new, openworkWood());
+
+    public static final DeferredBlock<WaterLilyBasinBlock> WATER_LILY_BASIN = register("water_lily_basin",
+            WaterLilyBasinBlock::new, stone(1.5F).noOcclusion());
+
+    public static final DeferredBlock<MountainScreenBlock> MOUNTAIN_SCREEN = register("mountain_screen",
+            MountainScreenBlock::new, openworkWood().pushReaction(PushReaction.DESTROY));
+
     /** 注册顺序快照（创造模式标签页按此顺序排列）。 */
     public static final List<DeferredBlock<?>> ALL = Collections.unmodifiableList(ALL_LIST);
 
@@ -113,8 +139,11 @@ public final class ModBlocks {
             Function<BlockBehaviour.Properties, ? extends B> factory,
             BlockBehaviour.Properties properties) {
         DeferredBlock<B> holder = BLOCKS.registerBlock(name, factory, properties);
-        ITEMS.registerItem(name, props -> holder.get() instanceof DoorBlock door
-                ? new DoubleHighBlockItem(door, props) : new BlockItem(holder.get(), props));
+        ITEMS.registerItem(name, props -> {
+            B block = holder.get();
+            return block instanceof DoorBlock || block instanceof MountainScreenBlock
+                    ? new DoubleHighBlockItem(block, props) : new BlockItem(block, props);
+        });
         ALL_LIST.add(holder);
         return holder;
     }
