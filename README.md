@@ -4,7 +4,7 @@
 
 共 116 个建筑和装饰方块，均使用 16×16 贴图。创造模式下可在「建筑方块」页找到全部方块。生存模式提供 190 条配方，获得对应材料后解锁。
 
-[构建 0.3.0](#构建与游戏测试) · [第四批方块与配方](docs/第四批方块与配方.md) · [历史版 0.2.0 下载与校验值](https://github.com/Civinar-Riley/rileys-decor/releases/tag/v0.2.0)
+[下载 0.3.0 JAR](https://github.com/Civinar-Riley/rileys-decor/releases/download/v0.3.0/rileys-decor-1.21.1-0.3.0.jar) · [发布说明与校验值](https://github.com/Civinar-Riley/rileys-decor/releases/tag/v0.3.0) · [第四批方块与配方](docs/第四批方块与配方.md) · [构建与游戏测试](#构建与游戏测试)
 
 将 JAR 放进游戏实例的 `mods` 文件夹。升级时请移出旧版 JAR。联机时，服务端和客户端都要安装相同版本。
 
@@ -128,7 +128,11 @@ bash gradlew runPreview
 ## 版本
 
 - `0.3.0` 新增 98 个方块和 168 条配方，加入两套石材、十六色发光饰块、图案地砖与地毯、可坐的蒲团和长明晶核。
-- `0.2.0` 加入「檐下小坐」六款装饰、六条合成配方、自动拼接和对应的游戏测试。
+- [`0.2.0`](https://github.com/Civinar-Riley/rileys-decor/releases/tag/v0.2.0) 加入「檐下小坐」六款装饰、六条合成配方、自动拼接和对应的游戏测试。
 - `0.1.2` 更新 20 张方块贴图和木格门物品图标，改善窗棂、雕纹和砖缝的连铺效果，新增 4 项贴图检查。
 - `0.1.1` 完善方块交互、配方解锁和掉落，加入 17 项游戏测试与庭院实机预览。
 - `0.1.0` 加入 12 个装饰方块及其方块物品、数据和模型资源。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。发布的 JAR 在 `META-INF/LICENSE` 中附有协议全文。
