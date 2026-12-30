@@ -5,12 +5,16 @@
 """
 import json
 import os
+import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 RES = os.path.join(ROOT, "src", "main", "resources")
 DOCS = os.path.join(ROOT, "docs")
 NS = "rileys_decor"
+sys.path.insert(0, os.path.dirname(SCRIPT_DIR))
+import expansion
+import expansion_data
 
 
 def w(rel, obj):
@@ -203,10 +207,13 @@ def recipe_unlock(recipe_id, material):
     }
 
 
+new_recipes, new_unlocks = expansion_data.recipes(shaped, stonecut)
+assert RECIPES.keys().isdisjoint(new_recipes)
+RECIPES.update(new_recipes)
 for name, data in RECIPES.items():
     w(os.path.join("data", NS, "recipe", name), data)
     recipe_id = f"{NS}:{os.path.splitext(name)[0]}"
-    material = UNLOCK_MATERIAL[data["result"]["id"].split(":")[1]]
+    material = new_unlocks.get(name) or UNLOCK_MATERIAL[data["result"]["id"].split(":")[1]]
     category = "redstone" if data.get("category") == "redstone" else "building_blocks"
     w(os.path.join("data", NS, "advancement", "recipes", category, name), recipe_unlock(recipe_id, material))
 
@@ -309,6 +316,8 @@ LOOT = {
     "water_lily_basin": loot_self("water_lily_basin"),
     "mountain_screen": loot_lower_half("mountain_screen"),
 }
+for block in expansion.IDS:
+    LOOT[block] = loot_slab(block) if block.endswith("_slab") else loot_self(block)
 for block, data in LOOT.items():
     w(os.path.join("data", NS, "loot_table", "blocks", block + ".json"), data)
 
@@ -332,11 +341,13 @@ TAGS = {
     "slabs": ["stone_plinth", "meander_stone_bricks_slab"],
     "stairs": ["meander_stone_bricks_stairs"],
 }
+expansion_data.tags(TAGS, btag, w)
+expansion_data.worldgen(w)
 for name, values in TAGS.items():
     w(os.path.join("data", "minecraft", "tags", "block", name + ".json"), btag(values))
 
 # 原版 doors / fences 物品标签已包含对应的 wooden_* 子标签。
-ITEM_TAGS = ("wooden_doors", "wooden_fences", "slabs", "stairs")
+ITEM_TAGS = ("wooden_doors", "wooden_fences", "slabs", "stairs", "walls", "wool_carpets")
 for name in ITEM_TAGS:
     w(os.path.join("data", "minecraft", "tags", "item", name + ".json"), btag(TAGS[name]))
 
@@ -362,8 +373,11 @@ NAMES = [
     ("water_lily_basin", "睡莲石钵", "Water Lily Basin"),
     ("mountain_screen", "远山屏风", "Distant Mountains Screen"),
 ]
-w(os.path.join("assets", NS, "lang", "zh_cn.json"), {f"block.{NS}.{i}": zh for i, zh, _ in NAMES})
-w(os.path.join("assets", NS, "lang", "en_us.json"), {f"block.{NS}.{i}": en for i, _, en in NAMES})
+NAMES.extend(expansion.NAMES)
+text = [(f"block.{NS}.{i}", zh, en) for i, zh, en in NAMES]
+text.extend(expansion_data.extra_text())
+w(os.path.join("assets", NS, "lang", "zh_cn.json"), {k: zh for k, zh, _ in text})
+w(os.path.join("assets", NS, "lang", "en_us.json"), {k: en for k, _, en in text})
 
 
 # ---------------------------------------------------------------- 方块属性.json
@@ -595,6 +609,8 @@ porch_block("water_lily_basin", "carved_pillar", "睡莲 ×1、粉红色染料 �
 porch_block("mountain_screen", "lattice_window", "木板 ×4、纸 ×1、墨囊 ×1、木棍 ×2 → 3",
             "每扇两格高，单幅日出，右端松崖，中间行舟。", joined=True, double=True)
 
+BLOCKS.extend(expansion_data.properties(new_recipes, TAGS))
+assert len(BLOCKS) == len(LOOT) == len(NAMES) == 116
 w("方块属性.json", {
     "mod": {
         "zh_cn": "莱利的装饰模组", "en_us": "Riley's Décor", "modid": NS,

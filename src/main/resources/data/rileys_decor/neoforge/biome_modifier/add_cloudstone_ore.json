@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#rileys_decor:has_cloudstone",
+  "features": "rileys_decor:cloudstone_ore",
+  "step": "underground_ores"
+}

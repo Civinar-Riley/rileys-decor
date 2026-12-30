@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "tag": "rileys_decor:decor_cubes"
+    },
+    {
+      "item": "minecraft:light_gray_dye"
+    }
+  ],
+  "result": {
+    "id": "rileys_decor:light_gray_decor_block",
+    "count": 8
+  }
+}

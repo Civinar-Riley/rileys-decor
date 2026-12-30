@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rileys_decor:blue_decor_block"
+  },
+  "result": {
+    "id": "rileys_decor:blue_decor_block_stairs",
+    "count": 1
+  }
+}

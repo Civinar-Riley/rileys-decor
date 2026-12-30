@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=0": {
+      "model": "rileys_decor:block/prismatic_tile_0"
+    },
+    "color=1": {
+      "model": "rileys_decor:block/prismatic_tile_1"
+    },
+    "color=2": {
+      "model": "rileys_decor:block/prismatic_tile_2"
+    },
+    "color=3": {
+      "model": "rileys_decor:block/prismatic_tile_3"
+    },
+    "color=4": {
+      "model": "rileys_decor:block/prismatic_tile_4"
+    },
+    "color=5": {
+      "model": "rileys_decor:block/prismatic_tile_5"
+    },
+    "color=6": {
+      "model": "rileys_decor:block/prismatic_tile_6"
+    },
+    "color=7": {
+      "model": "rileys_decor:block/prismatic_tile_7"
+    },
+    "color=8": {
+      "model": "rileys_decor:block/prismatic_tile_8"
+    },
+    "color=9": {
+      "model": "rileys_decor:block/prismatic_tile_9"
+    },
+    "color=10": {
+      "model": "rileys_decor:block/prismatic_tile_10"
+    },
+    "color=11": {
+      "model": "rileys_decor:block/prismatic_tile_11"
+    },
+    "color=12": {
+      "model": "rileys_decor:block/prismatic_tile_12"
+    },
+    "color=13": {
+      "model": "rileys_decor:block/prismatic_tile_13"
+    },
+    "color=14": {
+      "model": "rileys_decor:block/prismatic_tile_14"
+    },
+    "color=15": {
+      "model": "rileys_decor:block/prismatic_tile_15"
+    }
+  }
+}

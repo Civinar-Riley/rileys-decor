@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rileys_decor:cloudstone_bricks"
+  },
+  "result": {
+    "id": "rileys_decor:cloudstone_bricks_slab",
+    "count": 2
+  }
+}

@@ -790,7 +790,12 @@ def build_tiling_preview():
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import expansion_art
+
     save_textures()
+    expansion_art.save(TEXDIR)
     build_previews()
     build_batch2_previews()
     build_tiling_preview()

@@ -1,0 +1,62 @@
+{
+  "variants": {
+    "north=false,east=false,south=false,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet"
+    },
+    "north=true,east=false,south=false,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_end"
+    },
+    "north=false,east=true,south=false,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_end",
+      "y": 90
+    },
+    "north=false,east=false,south=true,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_end",
+      "y": 180
+    },
+    "north=false,east=false,south=false,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_end",
+      "y": 270
+    },
+    "north=true,east=true,south=false,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_corner"
+    },
+    "north=false,east=true,south=true,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_corner",
+      "y": 90
+    },
+    "north=false,east=false,south=true,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_corner",
+      "y": 180
+    },
+    "north=true,east=false,south=false,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_corner",
+      "y": 270
+    },
+    "north=true,east=false,south=true,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_strip"
+    },
+    "north=false,east=true,south=false,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_strip",
+      "y": 90
+    },
+    "north=true,east=true,south=true,west=false": {
+      "model": "rileys_decor:block/greek_key_carpet_edge"
+    },
+    "north=false,east=true,south=true,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_edge",
+      "y": 90
+    },
+    "north=true,east=false,south=true,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_edge",
+      "y": 180
+    },
+    "north=true,east=true,south=false,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_edge",
+      "y": 270
+    },
+    "north=true,east=true,south=true,west=true": {
+      "model": "rileys_decor:block/greek_key_carpet_center"
+    }
+  }
+}

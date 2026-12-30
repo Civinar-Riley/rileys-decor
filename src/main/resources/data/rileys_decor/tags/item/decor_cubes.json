@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "rileys_decor:white_decor_block",
+    "rileys_decor:orange_decor_block",
+    "rileys_decor:magenta_decor_block",
+    "rileys_decor:light_blue_decor_block",
+    "rileys_decor:yellow_decor_block",
+    "rileys_decor:lime_decor_block",
+    "rileys_decor:pink_decor_block",
+    "rileys_decor:gray_decor_block",
+    "rileys_decor:light_gray_decor_block",
+    "rileys_decor:cyan_decor_block",
+    "rileys_decor:purple_decor_block",
+    "rileys_decor:blue_decor_block",
+    "rileys_decor:brown_decor_block",
+    "rileys_decor:green_decor_block",
+    "rileys_decor:red_decor_block",
+    "rileys_decor:black_decor_block"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "enabled=true": {
+      "model": "rileys_decor:block/everflame_core"
+    },
+    "enabled=false": {
+      "model": "rileys_decor:block/everflame_core_off"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "rileys_decor:block/greek_key_carpet_corner"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "rileys_decor:block/purple_decor_block"
+  }
+}

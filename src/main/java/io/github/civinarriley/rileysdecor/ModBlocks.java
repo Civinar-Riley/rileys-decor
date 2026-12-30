@@ -3,20 +3,27 @@ package io.github.civinarriley.rileysdecor;
 import io.github.civinarriley.rileysdecor.block.BambooBlindBlock;
 import io.github.civinarriley.rileysdecor.block.CloudBracketBlock;
 import io.github.civinarriley.rileysdecor.block.CopperLeafChimeBlock;
+import io.github.civinarriley.rileysdecor.block.CushionBlock;
+import io.github.civinarriley.rileysdecor.block.EverflameCoreBlock;
 import io.github.civinarriley.rileysdecor.block.MortiseBenchBlock;
 import io.github.civinarriley.rileysdecor.block.MountainScreenBlock;
+import io.github.civinarriley.rileysdecor.block.PatternCarpetBlock;
 import io.github.civinarriley.rileysdecor.block.PlinthSlabBlock;
+import io.github.civinarriley.rileysdecor.block.PrismaticTileBlock;
 import io.github.civinarriley.rileysdecor.block.WaterLilyBasinBlock;
 import io.github.civinarriley.rileysdecor.block.WoodenRailingBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
@@ -25,9 +32,9 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * 方块与方块物品注册。数值与 docs/方块属性.json 一一对应。
@@ -113,8 +120,50 @@ public final class ModBlocks {
     public static final DeferredBlock<MountainScreenBlock> MOUNTAIN_SCREEN = register("mountain_screen",
             MountainScreenBlock::new, openworkWood().pushReaction(PushReaction.DESTROY));
 
+    // 同一种材质的完整方块、楼梯、台阶与墙相邻排列。所有形制独立注册掉落与物品。
+    public static final DeferredBlock<Block> CLOUDSTONE = stoneFamily("cloudstone", MapColor.QUARTZ);
+    public static final DeferredBlock<Block> INKSTONE = stoneFamily("inkstone", MapColor.DEEPSLATE);
+
+    static {
+        for (DyeColor dye : DyeColor.values()) {
+            shapes(dye.getName() + "_decor_block", () -> stone(1.5F).mapColor(dye.getMapColor())
+                    .lightLevel(state -> 5).emissiveRendering((state, level, pos) -> true)
+                    .hasPostProcess((state, level, pos) -> true), false);
+        }
+    }
+
+    public static final DeferredBlock<Block> PARQUET_FLOOR = register("parquet_floor", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
+    public static final DeferredBlock<Block> WOOD_GRAIN_TILE_FLOOR = tile("wood_grain_tile_floor", MapColor.TERRACOTTA_BROWN);
+    public static final DeferredBlock<Block> CHECKER_TILE_FLOOR = tile("checker_tile_floor", MapColor.STONE);
+    public static final DeferredBlock<Block> MEDALLION_TILE = tile("medallion_tile", MapColor.TERRACOTTA_RED);
+    public static final DeferredBlock<Block> OCTAGRAM_TILE = tile("octagram_tile", MapColor.TERRACOTTA_BLUE);
+    public static final DeferredBlock<Block> GREEK_KEY_TILE = tile("greek_key_tile", MapColor.TERRACOTTA_GREEN);
+    public static final DeferredBlock<Block> PINWHEEL_TILE = tile("pinwheel_tile", MapColor.TERRACOTTA_PURPLE);
+    public static final DeferredBlock<PrismaticTileBlock> PRISMATIC_TILE = register("prismatic_tile",
+            PrismaticTileBlock::new, stone(1.5F).randomTicks().mapColor(state ->
+                    DyeColor.byId(state.getValue(PrismaticTileBlock.COLOR)).getMapColor()));
+
+    public static final DeferredBlock<PatternCarpetBlock> MEDALLION_CARPET = carpet("medallion_carpet", Blocks.RED_CARPET);
+    public static final DeferredBlock<PatternCarpetBlock> OCTAGRAM_CARPET = carpet("octagram_carpet", Blocks.BLUE_CARPET);
+    public static final DeferredBlock<PatternCarpetBlock> GREEK_KEY_CARPET = carpet("greek_key_carpet", Blocks.GREEN_CARPET);
+    public static final DeferredBlock<PatternCarpetBlock> PINWHEEL_CARPET = carpet("pinwheel_carpet", Blocks.PURPLE_CARPET);
+    public static final DeferredBlock<Block> WALLPAPER_STRIPE = wallpaper("wallpaper_stripe", MapColor.SAND);
+    public static final DeferredBlock<Block> WALLPAPER_PLAID = wallpaper("wallpaper_plaid", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> MOSAIC_DECOR = tile("mosaic_decor", MapColor.STONE);
+    public static final DeferredBlock<CushionBlock> CUSHION_RED = cushion("cushion_red", Blocks.RED_CARPET);
+    public static final DeferredBlock<CushionBlock> CUSHION_TEAL = cushion("cushion_teal", Blocks.CYAN_CARPET);
+    public static final DeferredBlock<Block> FAKE_BEDROCK = register("fake_bedrock", Block::new,
+            stone(55.0F).strength(55.0F, 1200.0F).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> MISSING_TEXTURE_BLOCK = tile("missing_texture_block", MapColor.COLOR_MAGENTA);
+    public static final DeferredBlock<EverflameCoreBlock> EVERFLAME_CORE = register("everflame_core",
+            EverflameCoreBlock::new, stone(3.5F).sound(SoundType.METAL).mapColor(MapColor.COLOR_CYAN)
+                    .lightLevel(EverflameCoreBlock::lightLevel)
+                    .emissiveRendering((state, level, pos) -> state.getValue(EverflameCoreBlock.ENABLED))
+                    .hasPostProcess((state, level, pos) -> state.getValue(EverflameCoreBlock.ENABLED)));
+
     /** 注册顺序快照（创造模式标签页按此顺序排列）。 */
-    public static final List<DeferredBlock<?>> ALL = Collections.unmodifiableList(ALL_LIST);
+    public static final List<DeferredBlock<?>> ALL = List.copyOf(ALL_LIST);
 
     private ModBlocks() {
     }
@@ -122,6 +171,42 @@ public final class ModBlocks {
     private static BlockBehaviour.Properties stone(float hardness) {
         return BlockBehaviour.Properties.of().strength(hardness, 6.0F).requiresCorrectToolForDrops()
                 .sound(SoundType.STONE).mapColor(MapColor.STONE);
+    }
+
+    private static DeferredBlock<Block> stoneFamily(String id, MapColor color) {
+        Supplier<BlockBehaviour.Properties> material = () -> stone(1.5F).mapColor(color);
+        var base = shapes(id, material, true);
+        shapes("polished_" + id, material, true);
+        shapes(id + "_bricks", material, true);
+        register(id + "_pillar", RotatedPillarBlock::new, material.get());
+        register("cracked_" + id + "_bricks", Block::new, material.get());
+        register("chiseled_" + id, Block::new, material.get());
+        return base;
+    }
+
+    private static DeferredBlock<Block> shapes(String id, Supplier<BlockBehaviour.Properties> material, boolean wall) {
+        var base = register(id, Block::new, material.get());
+        register(id + "_stairs", props -> new StairBlock(base.get().defaultBlockState(), props), material.get());
+        register(id + "_slab", SlabBlock::new, material.get());
+        if (wall) register(id + "_wall", WallBlock::new, material.get());
+        return base;
+    }
+
+    private static DeferredBlock<Block> tile(String id, MapColor color) {
+        return register(id, Block::new, stone(1.5F).mapColor(color));
+    }
+
+    private static DeferredBlock<PatternCarpetBlock> carpet(String id, Block wool) {
+        return register(id, PatternCarpetBlock::new, BlockBehaviour.Properties.ofFullCopy(wool));
+    }
+
+    private static DeferredBlock<Block> wallpaper(String id, MapColor color) {
+        return register(id, Block::new, BlockBehaviour.Properties.of().mapColor(color).strength(0.8F).sound(SoundType.WOOL));
+    }
+
+    private static DeferredBlock<CushionBlock> cushion(String id, Block wool) {
+        return register(id, CushionBlock::new, BlockBehaviour.Properties.ofFullCopy(wool).noOcclusion()
+                .pushReaction(PushReaction.DESTROY));
     }
 
     // 窗和栏杆都保留整格碰撞，但不应被当成实心墙遮挡视线或传导红石。

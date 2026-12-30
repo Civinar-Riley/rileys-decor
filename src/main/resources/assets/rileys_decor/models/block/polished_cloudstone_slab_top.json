@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "side": "rileys_decor:block/polished_cloudstone",
+    "bottom": "rileys_decor:block/polished_cloudstone",
+    "top": "rileys_decor:block/polished_cloudstone"
+  }
+}

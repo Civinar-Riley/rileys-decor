@@ -1,0 +1,7 @@
+{
+  "parent": "rileys_decor:block/cushion",
+  "textures": {
+    "top": "rileys_decor:block/cushion_teal_top",
+    "side": "rileys_decor:block/cushion_teal_side"
+  }
+}

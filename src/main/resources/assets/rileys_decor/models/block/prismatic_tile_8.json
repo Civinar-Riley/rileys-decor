@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "rileys_decor:block/prismatic_tile_8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "rileys_decor:pinwheel_carpet"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:pinwheel_tile",
+    "count": 4
+  }
+}

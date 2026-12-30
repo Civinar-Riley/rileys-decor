@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rileys_decor:inkstone_bricks"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:inkstone_bricks_wall",
+    "count": 6
+  }
+}

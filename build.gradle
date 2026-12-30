@@ -10,19 +10,39 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 sourceSets {
     gametest { compileClasspath += sourceSets.main.output }
+    preview { compileClasspath += sourceSets.main.output }
+}
+
+// 预览客户端只把独立的验收入口作为开发模组，实际装入 build/libs 下的成品。
+def stagePreview = tasks.register('stagePreview', Sync) {
+    from tasks.named('jar')
+    into layout.buildDirectory.dir('preview/mods')
 }
 
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gametest
+    addModdingDependenciesTo sourceSets.preview
     mods {
         rileys_decor { sourceSet sourceSets.main }
+        decor_preview { sourceSet sourceSets.preview }
         decorWithTests {
             sourceSet sourceSets.main
             sourceSet sourceSets.gametest
         }
     }
     runs {
+        preview {
+            client()
+            sourceSet = sourceSets.preview
+            loadedMods = [neoForge.mods.decor_preview]
+            gameDirectory = layout.buildDirectory.dir('preview')
+            taskBefore stagePreview
+            programArgument '--width'
+            programArgument '1600'
+            programArgument '--height'
+            programArgument '900'
+        }
         client {
             client()
             loadedMods = [neoForge.mods.rileys_decor]

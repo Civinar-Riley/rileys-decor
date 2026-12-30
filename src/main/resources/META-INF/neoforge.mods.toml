@@ -7,7 +7,7 @@ modId="rileys_decor"
 version="${version}"
 displayName="莱利的装饰模组 | Riley's Décor"
 authors="Civinar-Riley"
-description='''A vanilla-flavoured decorative building set: copper lanterns, stone lanterns, lattice windows, carved pillars, wooden crates and more. 原版风格的装饰方块合集。'''
+description='''Decorative masonry, luminous blocks, patterned tiles, rugs, furniture and the Everflame Core. 云纹石与墨纹石、十六色发光饰块、连铺地砖与地毯、中式家具和长明晶核。'''
 
 [[dependencies.rileys_decor]]
 modId="neoforge"

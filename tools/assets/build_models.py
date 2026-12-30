@@ -7,6 +7,7 @@
 """
 import json
 import os
+import sys
 
 import porch_models
 
@@ -17,6 +18,8 @@ BS_DIR = os.path.join(ASSETS, "blockstates")
 BLOCK_MODELS = os.path.join(ASSETS, "models", "block")
 ITEM_MODELS = os.path.join(ASSETS, "models", "item")
 NS = "rileys_decor"
+sys.path.insert(0, os.path.dirname(SCRIPT_DIR))
+import expansion_models
 
 for _d in (BS_DIR, BLOCK_MODELS, ITEM_MODELS):
     os.makedirs(_d, exist_ok=True)
@@ -96,31 +99,24 @@ def rotation_entry(model, x=None, y=None, uvlock=False):
 Y_STRAIGHT = {"east": 0, "south": 90, "west": 180, "north": 270}
 SHAPE_SUFFIX = {"straight": "", "inner_left": "_inner", "inner_right": "_inner",
                 "outer_left": "_outer", "outer_right": "_outer"}
-stairs_variants = {}
-for _facing, _base in Y_STRAIGHT.items():
-    for _half in ("bottom", "top"):
-        for _shape in ("straight", "inner_left", "inner_right", "outer_left", "outer_right"):
-            if _half == "bottom":
-                if _shape == "straight":
-                    y = _base
-                elif _shape in ("inner_left", "outer_left"):
-                    y = (_base - 90) % 360
-                else:
-                    y = _base
-                entry = rotation_entry(f"{NS}:block/meander_stone_bricks_stairs{SHAPE_SUFFIX[_shape]}",
-                                       y=y, uvlock=(y != 0))
-            else:
-                if _shape == "straight":
-                    y = _base
-                elif _shape in ("inner_left", "outer_left"):
-                    y = _base
-                else:
-                    y = (_base + 90) % 360
-                entry = rotation_entry(f"{NS}:block/meander_stone_bricks_stairs{SHAPE_SUFFIX[_shape]}",
-                                       x=180, y=y, uvlock=True)
-            stairs_variants[f"facing={_facing},half={_half},shape={_shape}"] = entry
-assert len(stairs_variants) == 40
-blockstate("meander_stone_bricks_stairs", {"variants": stairs_variants})
+
+
+def stairs_state(name):
+    variants = {}
+    for facing, base in Y_STRAIGHT.items():
+        for half in ("bottom", "top"):
+            for shape, suffix in SHAPE_SUFFIX.items():
+                flipped = half == "top"
+                turn = (90 if flipped and shape.endswith("right") else
+                        -90 if not flipped and shape.endswith("left") else 0)
+                y = (base + turn) % 360
+                variants[f"facing={facing},half={half},shape={shape}"] = rotation_entry(
+                    tex(name + suffix), x=180 if flipped else None, y=y, uvlock=flipped or y != 0)
+    assert len(variants) == 40
+    blockstate(name, {"variants": variants})
+
+
+stairs_state("meander_stone_bricks_stairs")
 
 # 木格门：32 变体（facing x half x hinge x open）
 Y_BASE_DOOR = {"east": 0, "south": 90, "west": 180, "north": 270}
@@ -311,6 +307,8 @@ item_model("wooden_railing", {
 
 # 檐下小坐：立体雕刻、连接变体、配套的 16×16 贴图和物品模型。
 porch_models.generate(ASSETS, blockstate, block_model, item_model)
+
+expansion_models.generate(blockstate, block_model, item_model, stairs_state)
 
 print("ok: blockstates=%d block_models=%d item_models=%d" % (
     len(os.listdir(BS_DIR)), len(os.listdir(BLOCK_MODELS)), len(os.listdir(ITEM_MODELS))))

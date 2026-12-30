@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "rileys_decor:cloudstone_wall",
+    "rileys_decor:polished_cloudstone_wall",
+    "rileys_decor:cloudstone_bricks_wall",
+    "rileys_decor:inkstone_wall",
+    "rileys_decor:polished_inkstone_wall",
+    "rileys_decor:inkstone_bricks_wall"
+  ]
+}

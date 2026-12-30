@@ -1,0 +1,21 @@
+{
+  "values": {
+    "before": [
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "rileys_decor:cloudstone"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "rileys_decor:inkstone"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "rileys_decor:fake_bedrock"
+      }
+    ]
+  }
+}

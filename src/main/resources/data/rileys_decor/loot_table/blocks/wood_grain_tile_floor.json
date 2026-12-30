@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rileys_decor:blocks/wood_grain_tile_floor",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rileys_decor:wood_grain_tile_floor"
+        }
+      ]
+    }
+  ]
+}

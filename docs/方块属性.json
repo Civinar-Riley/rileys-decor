@@ -748,6 +748,4222 @@
       "drops": "自身 ×1（仅下半扇掉落）",
       "recipe": "木板 ×4、纸 ×1、墨囊 ×1、木棍 ×2 → 3",
       "notes": "每扇两格高，单幅日出，右端松崖，中间行舟。"
+    },
+    {
+      "id": "cloudstone",
+      "zh_cn": "云纹石",
+      "en_us": "Cloudstone",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": "主世界自然生成"
+    },
+    {
+      "id": "cloudstone_stairs",
+      "zh_cn": "云纹石楼梯",
+      "en_us": "Cloudstone Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cloudstone_stairs",
+        "cloudstone_stairs_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_slab",
+      "zh_cn": "云纹石台阶",
+      "en_us": "Cloudstone Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cloudstone"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "cloudstone_slab",
+        "cloudstone_slab_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_wall",
+      "zh_cn": "云纹石墙",
+      "en_us": "Cloudstone Wall",
+      "batch": 4,
+      "block_class": "WallBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "south": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "east": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "west": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "up": [
+          false,
+          true
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cloudstone_wall",
+        "cloudstone_wall_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_cloudstone",
+      "zh_cn": "抛光云纹石",
+      "en_us": "Polished Cloudstone",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/polished_cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "polished_cloudstone",
+        "polished_cloudstone_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_cloudstone_stairs",
+      "zh_cn": "抛光云纹石楼梯",
+      "en_us": "Polished Cloudstone Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/polished_cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "polished_cloudstone_stairs",
+        "polished_cloudstone_stairs_from_polished_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_cloudstone_slab",
+      "zh_cn": "抛光云纹石台阶",
+      "en_us": "Polished Cloudstone Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/polished_cloudstone"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "polished_cloudstone_slab",
+        "polished_cloudstone_slab_from_polished_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_cloudstone_wall",
+      "zh_cn": "抛光云纹石墙",
+      "en_us": "Polished Cloudstone Wall",
+      "batch": 4,
+      "block_class": "WallBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "south": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "east": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "west": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "up": [
+          false,
+          true
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/polished_cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "polished_cloudstone_wall",
+        "polished_cloudstone_wall_from_polished_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_bricks",
+      "zh_cn": "云纹砖",
+      "en_us": "Cloudstone Bricks",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/cloudstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cloudstone_bricks",
+        "cloudstone_bricks_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_bricks_stairs",
+      "zh_cn": "云纹砖楼梯",
+      "en_us": "Cloudstone Brick Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cloudstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cloudstone_bricks_stairs",
+        "cloudstone_bricks_stairs_from_cloudstone_bricks_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_bricks_slab",
+      "zh_cn": "云纹砖台阶",
+      "en_us": "Cloudstone Brick Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cloudstone_bricks"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "cloudstone_bricks_slab",
+        "cloudstone_bricks_slab_from_cloudstone_bricks_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_bricks_wall",
+      "zh_cn": "云纹砖墙",
+      "en_us": "Cloudstone Brick Wall",
+      "batch": 4,
+      "block_class": "WallBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "south": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "east": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "west": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "up": [
+          false,
+          true
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cloudstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cloudstone_bricks_wall",
+        "cloudstone_bricks_wall_from_cloudstone_bricks_stonecutting"
+      ]
+    },
+    {
+      "id": "cloudstone_pillar",
+      "zh_cn": "云纹石柱",
+      "en_us": "Cloudstone Pillar",
+      "batch": 4,
+      "block_class": "RotatedPillarBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "textures": {
+        "side": "rileys_decor:block/cloudstone_pillar",
+        "end": "rileys_decor:block/cloudstone_pillar_end"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cloudstone_pillar",
+        "cloudstone_pillar_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "cracked_cloudstone_bricks",
+      "zh_cn": "碎纹云纹砖",
+      "en_us": "Cracked Cloudstone Bricks",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/cracked_cloudstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cracked_cloudstone_bricks"
+      ]
+    },
+    {
+      "id": "chiseled_cloudstone",
+      "zh_cn": "凿制云纹石",
+      "en_us": "Chiseled Cloudstone",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "QUARTZ",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/chiseled_cloudstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "chiseled_cloudstone_from_cloudstone_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone",
+      "zh_cn": "墨纹石",
+      "en_us": "Inkstone",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": "主世界自然生成"
+    },
+    {
+      "id": "inkstone_stairs",
+      "zh_cn": "墨纹石楼梯",
+      "en_us": "Inkstone Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "inkstone_stairs",
+        "inkstone_stairs_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_slab",
+      "zh_cn": "墨纹石台阶",
+      "en_us": "Inkstone Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/inkstone"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "inkstone_slab",
+        "inkstone_slab_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_wall",
+      "zh_cn": "墨纹石墙",
+      "en_us": "Inkstone Wall",
+      "batch": 4,
+      "block_class": "WallBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "south": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "east": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "west": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "up": [
+          false,
+          true
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "inkstone_wall",
+        "inkstone_wall_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_inkstone",
+      "zh_cn": "抛光墨纹石",
+      "en_us": "Polished Inkstone",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/polished_inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "polished_inkstone",
+        "polished_inkstone_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_inkstone_stairs",
+      "zh_cn": "抛光墨纹石楼梯",
+      "en_us": "Polished Inkstone Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/polished_inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "polished_inkstone_stairs",
+        "polished_inkstone_stairs_from_polished_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_inkstone_slab",
+      "zh_cn": "抛光墨纹石台阶",
+      "en_us": "Polished Inkstone Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/polished_inkstone"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "polished_inkstone_slab",
+        "polished_inkstone_slab_from_polished_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "polished_inkstone_wall",
+      "zh_cn": "抛光墨纹石墙",
+      "en_us": "Polished Inkstone Wall",
+      "batch": 4,
+      "block_class": "WallBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "south": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "east": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "west": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "up": [
+          false,
+          true
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/polished_inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "polished_inkstone_wall",
+        "polished_inkstone_wall_from_polished_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_bricks",
+      "zh_cn": "墨纹砖",
+      "en_us": "Inkstone Bricks",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/inkstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "inkstone_bricks",
+        "inkstone_bricks_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_bricks_stairs",
+      "zh_cn": "墨纹砖楼梯",
+      "en_us": "Inkstone Brick Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/inkstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "inkstone_bricks_stairs",
+        "inkstone_bricks_stairs_from_inkstone_bricks_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_bricks_slab",
+      "zh_cn": "墨纹砖台阶",
+      "en_us": "Inkstone Brick Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/inkstone_bricks"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "inkstone_bricks_slab",
+        "inkstone_bricks_slab_from_inkstone_bricks_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_bricks_wall",
+      "zh_cn": "墨纹砖墙",
+      "en_us": "Inkstone Brick Wall",
+      "batch": 4,
+      "block_class": "WallBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "south": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "east": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "west": [
+          "none",
+          "low",
+          "tall"
+        ],
+        "up": [
+          false,
+          true
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/inkstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "inkstone_bricks_wall",
+        "inkstone_bricks_wall_from_inkstone_bricks_stonecutting"
+      ]
+    },
+    {
+      "id": "inkstone_pillar",
+      "zh_cn": "墨纹石柱",
+      "en_us": "Inkstone Pillar",
+      "batch": 4,
+      "block_class": "RotatedPillarBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "textures": {
+        "side": "rileys_decor:block/inkstone_pillar",
+        "end": "rileys_decor:block/inkstone_pillar_end"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "inkstone_pillar",
+        "inkstone_pillar_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "cracked_inkstone_bricks",
+      "zh_cn": "碎纹墨纹砖",
+      "en_us": "Cracked Inkstone Bricks",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/cracked_inkstone_bricks"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cracked_inkstone_bricks"
+      ]
+    },
+    {
+      "id": "chiseled_inkstone",
+      "zh_cn": "凿制墨纹石",
+      "en_us": "Chiseled Inkstone",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "DEEPSLATE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/chiseled_inkstone"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "chiseled_inkstone_from_inkstone_stonecutting"
+      ]
+    },
+    {
+      "id": "white_decor_block",
+      "zh_cn": "白色饰块",
+      "en_us": "White Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "SNOW",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/white_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "white_decor_block_from_dyeing",
+        "white_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "white_decor_block_stairs",
+      "zh_cn": "白色饰块楼梯",
+      "en_us": "White Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "SNOW",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/white_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "white_decor_block_stairs",
+        "white_decor_block_stairs_from_white_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "white_decor_block_slab",
+      "zh_cn": "白色饰块台阶",
+      "en_us": "White Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "SNOW",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/white_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "white_decor_block_slab",
+        "white_decor_block_slab_from_white_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "orange_decor_block",
+      "zh_cn": "橙色饰块",
+      "en_us": "Orange Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_ORANGE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/orange_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "orange_decor_block_from_dyeing",
+        "orange_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "orange_decor_block_stairs",
+      "zh_cn": "橙色饰块楼梯",
+      "en_us": "Orange Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_ORANGE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/orange_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "orange_decor_block_stairs",
+        "orange_decor_block_stairs_from_orange_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "orange_decor_block_slab",
+      "zh_cn": "橙色饰块台阶",
+      "en_us": "Orange Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_ORANGE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/orange_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "orange_decor_block_slab",
+        "orange_decor_block_slab_from_orange_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "magenta_decor_block",
+      "zh_cn": "品红色饰块",
+      "en_us": "Magenta Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_MAGENTA",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/magenta_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "magenta_decor_block_from_dyeing",
+        "magenta_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "magenta_decor_block_stairs",
+      "zh_cn": "品红色饰块楼梯",
+      "en_us": "Magenta Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_MAGENTA",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/magenta_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "magenta_decor_block_stairs",
+        "magenta_decor_block_stairs_from_magenta_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "magenta_decor_block_slab",
+      "zh_cn": "品红色饰块台阶",
+      "en_us": "Magenta Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_MAGENTA",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/magenta_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "magenta_decor_block_slab",
+        "magenta_decor_block_slab_from_magenta_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "light_blue_decor_block",
+      "zh_cn": "淡蓝色饰块",
+      "en_us": "Light Blue Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_BLUE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/light_blue_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "light_blue_decor_block_from_dyeing",
+        "light_blue_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "light_blue_decor_block_stairs",
+      "zh_cn": "淡蓝色饰块楼梯",
+      "en_us": "Light Blue Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_BLUE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/light_blue_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "light_blue_decor_block_stairs",
+        "light_blue_decor_block_stairs_from_light_blue_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "light_blue_decor_block_slab",
+      "zh_cn": "淡蓝色饰块台阶",
+      "en_us": "Light Blue Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_BLUE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/light_blue_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "light_blue_decor_block_slab",
+        "light_blue_decor_block_slab_from_light_blue_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "yellow_decor_block",
+      "zh_cn": "黄色饰块",
+      "en_us": "Yellow Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_YELLOW",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/yellow_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "yellow_decor_block_from_dyeing",
+        "yellow_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "yellow_decor_block_stairs",
+      "zh_cn": "黄色饰块楼梯",
+      "en_us": "Yellow Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_YELLOW",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/yellow_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "yellow_decor_block_stairs",
+        "yellow_decor_block_stairs_from_yellow_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "yellow_decor_block_slab",
+      "zh_cn": "黄色饰块台阶",
+      "en_us": "Yellow Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_YELLOW",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/yellow_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "yellow_decor_block_slab",
+        "yellow_decor_block_slab_from_yellow_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "lime_decor_block",
+      "zh_cn": "亮绿色饰块",
+      "en_us": "Lime Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_GREEN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/lime_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "lime_decor_block_from_dyeing",
+        "lime_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "lime_decor_block_stairs",
+      "zh_cn": "亮绿色饰块楼梯",
+      "en_us": "Lime Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_GREEN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/lime_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "lime_decor_block_stairs",
+        "lime_decor_block_stairs_from_lime_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "lime_decor_block_slab",
+      "zh_cn": "亮绿色饰块台阶",
+      "en_us": "Lime Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_GREEN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/lime_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "lime_decor_block_slab",
+        "lime_decor_block_slab_from_lime_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "pink_decor_block",
+      "zh_cn": "粉色饰块",
+      "en_us": "Pink Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_PINK",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/pink_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "pink_decor_block_from_dyeing",
+        "pink_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "pink_decor_block_stairs",
+      "zh_cn": "粉色饰块楼梯",
+      "en_us": "Pink Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_PINK",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/pink_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "pink_decor_block_stairs",
+        "pink_decor_block_stairs_from_pink_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "pink_decor_block_slab",
+      "zh_cn": "粉色饰块台阶",
+      "en_us": "Pink Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_PINK",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/pink_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "pink_decor_block_slab",
+        "pink_decor_block_slab_from_pink_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "gray_decor_block",
+      "zh_cn": "灰色饰块",
+      "en_us": "Gray Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_GRAY",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/gray_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "gray_decor_block_from_dyeing",
+        "gray_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "gray_decor_block_stairs",
+      "zh_cn": "灰色饰块楼梯",
+      "en_us": "Gray Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_GRAY",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/gray_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "gray_decor_block_stairs",
+        "gray_decor_block_stairs_from_gray_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "gray_decor_block_slab",
+      "zh_cn": "灰色饰块台阶",
+      "en_us": "Gray Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_GRAY",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/gray_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "gray_decor_block_slab",
+        "gray_decor_block_slab_from_gray_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "light_gray_decor_block",
+      "zh_cn": "淡灰色饰块",
+      "en_us": "Light Gray Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_GRAY",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/light_gray_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "light_gray_decor_block_from_dyeing",
+        "light_gray_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "light_gray_decor_block_stairs",
+      "zh_cn": "淡灰色饰块楼梯",
+      "en_us": "Light Gray Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_GRAY",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/light_gray_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "light_gray_decor_block_stairs",
+        "light_gray_decor_block_stairs_from_light_gray_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "light_gray_decor_block_slab",
+      "zh_cn": "淡灰色饰块台阶",
+      "en_us": "Light Gray Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_LIGHT_GRAY",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/light_gray_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "light_gray_decor_block_slab",
+        "light_gray_decor_block_slab_from_light_gray_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "cyan_decor_block",
+      "zh_cn": "青色饰块",
+      "en_us": "Cyan Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_CYAN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/cyan_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cyan_decor_block_from_dyeing",
+        "cyan_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "cyan_decor_block_stairs",
+      "zh_cn": "青色饰块楼梯",
+      "en_us": "Cyan Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_CYAN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cyan_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cyan_decor_block_stairs",
+        "cyan_decor_block_stairs_from_cyan_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "cyan_decor_block_slab",
+      "zh_cn": "青色饰块台阶",
+      "en_us": "Cyan Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_CYAN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/cyan_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "cyan_decor_block_slab",
+        "cyan_decor_block_slab_from_cyan_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "purple_decor_block",
+      "zh_cn": "紫色饰块",
+      "en_us": "Purple Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_PURPLE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/purple_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "purple_decor_block_from_dyeing",
+        "purple_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "purple_decor_block_stairs",
+      "zh_cn": "紫色饰块楼梯",
+      "en_us": "Purple Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_PURPLE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/purple_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "purple_decor_block_stairs",
+        "purple_decor_block_stairs_from_purple_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "purple_decor_block_slab",
+      "zh_cn": "紫色饰块台阶",
+      "en_us": "Purple Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_PURPLE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/purple_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "purple_decor_block_slab",
+        "purple_decor_block_slab_from_purple_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "blue_decor_block",
+      "zh_cn": "蓝色饰块",
+      "en_us": "Blue Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BLUE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/blue_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "blue_decor_block_from_dyeing",
+        "blue_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "blue_decor_block_stairs",
+      "zh_cn": "蓝色饰块楼梯",
+      "en_us": "Blue Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BLUE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/blue_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "blue_decor_block_stairs",
+        "blue_decor_block_stairs_from_blue_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "blue_decor_block_slab",
+      "zh_cn": "蓝色饰块台阶",
+      "en_us": "Blue Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BLUE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/blue_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "blue_decor_block_slab",
+        "blue_decor_block_slab_from_blue_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "brown_decor_block",
+      "zh_cn": "棕色饰块",
+      "en_us": "Brown Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BROWN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/brown_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "brown_decor_block_from_dyeing",
+        "brown_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "brown_decor_block_stairs",
+      "zh_cn": "棕色饰块楼梯",
+      "en_us": "Brown Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BROWN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/brown_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "brown_decor_block_stairs",
+        "brown_decor_block_stairs_from_brown_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "brown_decor_block_slab",
+      "zh_cn": "棕色饰块台阶",
+      "en_us": "Brown Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BROWN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/brown_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "brown_decor_block_slab",
+        "brown_decor_block_slab_from_brown_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "green_decor_block",
+      "zh_cn": "绿色饰块",
+      "en_us": "Green Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_GREEN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/green_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "green_decor_block_from_dyeing",
+        "green_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "green_decor_block_stairs",
+      "zh_cn": "绿色饰块楼梯",
+      "en_us": "Green Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_GREEN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/green_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "green_decor_block_stairs",
+        "green_decor_block_stairs_from_green_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "green_decor_block_slab",
+      "zh_cn": "绿色饰块台阶",
+      "en_us": "Green Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_GREEN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/green_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "green_decor_block_slab",
+        "green_decor_block_slab_from_green_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "red_decor_block",
+      "zh_cn": "红色饰块",
+      "en_us": "Red Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_RED",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/red_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "red_decor_block_from_dyeing",
+        "red_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "red_decor_block_stairs",
+      "zh_cn": "红色饰块楼梯",
+      "en_us": "Red Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_RED",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/red_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "red_decor_block_stairs",
+        "red_decor_block_stairs_from_red_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "red_decor_block_slab",
+      "zh_cn": "红色饰块台阶",
+      "en_us": "Red Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_RED",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/red_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "red_decor_block_slab",
+        "red_decor_block_slab_from_red_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "black_decor_block",
+      "zh_cn": "黑色饰块",
+      "en_us": "Black Decor Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BLACK",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/black_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "black_decor_block_from_dyeing",
+        "black_decor_block_from_recolor"
+      ]
+    },
+    {
+      "id": "black_decor_block_stairs",
+      "zh_cn": "黑色饰块楼梯",
+      "en_us": "Black Decor Stairs",
+      "batch": 4,
+      "block_class": "StairBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BLACK",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "top",
+          "bottom"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/black_decor_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "black_decor_block_stairs",
+        "black_decor_block_stairs_from_black_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "black_decor_block_slab",
+      "zh_cn": "黑色饰块台阶",
+      "en_us": "Black Decor Slab",
+      "batch": 4,
+      "block_class": "SlabBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 5,
+      "flammable": false,
+      "map_color": "COLOR_BLACK",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "top",
+          "bottom",
+          "double"
+        ],
+        "waterlogged": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/black_decor_block"
+      },
+      "drops": "双层掉落 2 个，单层掉落 1 个",
+      "recipe": [
+        "black_decor_block_slab",
+        "black_decor_block_slab_from_black_decor_block_stonecutting"
+      ]
+    },
+    {
+      "id": "parquet_floor",
+      "zh_cn": "拼花木地板",
+      "en_us": "Parquet Floor",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOD",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "WOOD",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/parquet_floor"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "parquet_floor"
+      ]
+    },
+    {
+      "id": "wood_grain_tile_floor",
+      "zh_cn": "仿木纹瓷砖地板",
+      "en_us": "Wood Grain Tile Floor",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "TERRACOTTA_BROWN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/wood_grain_tile_floor"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "wood_grain_tile_floor"
+      ]
+    },
+    {
+      "id": "checker_tile_floor",
+      "zh_cn": "黑白格地砖",
+      "en_us": "Checker Tile Floor",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/checker_tile_floor"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "checker_tile_floor_from_decor",
+        "checker_tile_floor_from_concrete"
+      ]
+    },
+    {
+      "id": "medallion_tile",
+      "zh_cn": "团花地砖",
+      "en_us": "Medallion Tile",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "TERRACOTTA_RED",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/medallion_tile"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "medallion_tile"
+      ]
+    },
+    {
+      "id": "octagram_tile",
+      "zh_cn": "八角星地砖",
+      "en_us": "Octagram Tile",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "TERRACOTTA_BLUE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/octagram_tile"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "octagram_tile"
+      ]
+    },
+    {
+      "id": "greek_key_tile",
+      "zh_cn": "回纹地砖",
+      "en_us": "Greek Key Tile",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "TERRACOTTA_GREEN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/greek_key_tile"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "greek_key_tile"
+      ]
+    },
+    {
+      "id": "pinwheel_tile",
+      "zh_cn": "风车地砖",
+      "en_us": "Pinwheel Tile",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "TERRACOTTA_PURPLE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/pinwheel_tile"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "pinwheel_tile"
+      ]
+    },
+    {
+      "id": "prismatic_tile",
+      "zh_cn": "流彩地砖",
+      "en_us": "Prismatic Tile",
+      "batch": 4,
+      "block_class": "PrismaticTileBlock",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "随 color 属性变化",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "color": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "textures": {
+        "0": "rileys_decor:block/prismatic_tile_0",
+        "1": "rileys_decor:block/prismatic_tile_1",
+        "2": "rileys_decor:block/prismatic_tile_2",
+        "3": "rileys_decor:block/prismatic_tile_3",
+        "4": "rileys_decor:block/prismatic_tile_4",
+        "5": "rileys_decor:block/prismatic_tile_5",
+        "6": "rileys_decor:block/prismatic_tile_6",
+        "7": "rileys_decor:block/prismatic_tile_7",
+        "8": "rileys_decor:block/prismatic_tile_8",
+        "9": "rileys_decor:block/prismatic_tile_9",
+        "10": "rileys_decor:block/prismatic_tile_10",
+        "11": "rileys_decor:block/prismatic_tile_11",
+        "12": "rileys_decor:block/prismatic_tile_12",
+        "13": "rileys_decor:block/prismatic_tile_13",
+        "14": "rileys_decor:block/prismatic_tile_14",
+        "15": "rileys_decor:block/prismatic_tile_15"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "prismatic_tile"
+      ]
+    },
+    {
+      "id": "medallion_carpet",
+      "zh_cn": "团花地毯",
+      "en_us": "Medallion Carpet",
+      "batch": 4,
+      "block_class": "PatternCarpetBlock",
+      "hardness": 0.1,
+      "explosion_resistance": 0.1,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "COLOR_RED",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          false,
+          true
+        ],
+        "south": [
+          false,
+          true
+        ],
+        "east": [
+          false,
+          true
+        ],
+        "west": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/medallion_carpet"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "medallion_carpet"
+      ]
+    },
+    {
+      "id": "octagram_carpet",
+      "zh_cn": "八角星地毯",
+      "en_us": "Octagram Carpet",
+      "batch": 4,
+      "block_class": "PatternCarpetBlock",
+      "hardness": 0.1,
+      "explosion_resistance": 0.1,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "COLOR_BLUE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          false,
+          true
+        ],
+        "south": [
+          false,
+          true
+        ],
+        "east": [
+          false,
+          true
+        ],
+        "west": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/octagram_carpet"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "octagram_carpet"
+      ]
+    },
+    {
+      "id": "greek_key_carpet",
+      "zh_cn": "回纹地毯",
+      "en_us": "Greek Key Carpet",
+      "batch": 4,
+      "block_class": "PatternCarpetBlock",
+      "hardness": 0.1,
+      "explosion_resistance": 0.1,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "COLOR_GREEN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          false,
+          true
+        ],
+        "south": [
+          false,
+          true
+        ],
+        "east": [
+          false,
+          true
+        ],
+        "west": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/greek_key_carpet"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "greek_key_carpet"
+      ]
+    },
+    {
+      "id": "pinwheel_carpet",
+      "zh_cn": "风车地毯",
+      "en_us": "Pinwheel Carpet",
+      "batch": 4,
+      "block_class": "PatternCarpetBlock",
+      "hardness": 0.1,
+      "explosion_resistance": 0.1,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "COLOR_PURPLE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          false,
+          true
+        ],
+        "south": [
+          false,
+          true
+        ],
+        "east": [
+          false,
+          true
+        ],
+        "west": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "all": "rileys_decor:block/pinwheel_carpet"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "pinwheel_carpet"
+      ]
+    },
+    {
+      "id": "wallpaper_stripe",
+      "zh_cn": "条纹墙纸",
+      "en_us": "Striped Wallpaper",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 0.8,
+      "explosion_resistance": 0.8,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "SAND",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/wallpaper_stripe"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "wallpaper_stripe"
+      ]
+    },
+    {
+      "id": "wallpaper_plaid",
+      "zh_cn": "格纹墙纸",
+      "en_us": "Plaid Wallpaper",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 0.8,
+      "explosion_resistance": 0.8,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "COLOR_RED",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/wallpaper_plaid"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "wallpaper_plaid"
+      ]
+    },
+    {
+      "id": "mosaic_decor",
+      "zh_cn": "马赛克饰块",
+      "en_us": "Mosaic Decor",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "0": "rileys_decor:block/mosaic_decor_0",
+        "1": "rileys_decor:block/mosaic_decor_1",
+        "2": "rileys_decor:block/mosaic_decor_2",
+        "3": "rileys_decor:block/mosaic_decor_3",
+        "4": "rileys_decor:block/mosaic_decor_4",
+        "5": "rileys_decor:block/mosaic_decor_5"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "mosaic_decor"
+      ]
+    },
+    {
+      "id": "cushion_red",
+      "zh_cn": "绯红蒲团",
+      "en_us": "Red Cushion",
+      "batch": 4,
+      "block_class": "CushionBlock",
+      "hardness": 0.1,
+      "explosion_resistance": 0.1,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "COLOR_RED",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "DESTROY",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/cushion_red_top",
+        "side": "rileys_decor:block/cushion_red_side"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cushion_red"
+      ]
+    },
+    {
+      "id": "cushion_teal",
+      "zh_cn": "黛青蒲团",
+      "en_us": "Teal Cushion",
+      "batch": 4,
+      "block_class": "CushionBlock",
+      "hardness": 0.1,
+      "explosion_resistance": 0.1,
+      "tool": {
+        "preferred": "hoe",
+        "mineable_tag": "minecraft:mineable/hoe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "WOOL",
+      "light_level": 0,
+      "flammable": true,
+      "map_color": "COLOR_CYAN",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "DESTROY",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/cushion_teal_top",
+        "side": "rileys_decor:block/cushion_teal_side"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "cushion_teal"
+      ]
+    },
+    {
+      "id": "fake_bedrock",
+      "zh_cn": "伪基岩",
+      "en_us": "Fake Bedrock",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 55.0,
+      "explosion_resistance": 1200.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": true
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "COLOR_BLACK",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "minecraft:block/bedrock"
+      },
+      "drops": "自身 ×1",
+      "recipe": "主世界自然生成"
+    },
+    {
+      "id": "missing_texture_block",
+      "zh_cn": "纹理丢失方块",
+      "en_us": "Missing Texture Block",
+      "batch": 4,
+      "block_class": "Block",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false,
+        "needs_diamond_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "COLOR_MAGENTA",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "all": "rileys_decor:block/missing_texture_block"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "missing_texture_block"
+      ]
+    },
+    {
+      "id": "everflame_core",
+      "zh_cn": "长明晶核",
+      "en_us": "Everflame Core",
+      "batch": 4,
+      "block_class": "EverflameCoreBlock",
+      "hardness": 3.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": true,
+        "needs_diamond_tool": false
+      },
+      "sound": "METAL",
+      "light_level": {
+        "enabled": 15,
+        "disabled": 4
+      },
+      "flammable": false,
+      "map_color": "COLOR_CYAN",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "enabled": [
+          false,
+          true
+        ]
+      },
+      "textures": {
+        "top": "rileys_decor:block/everflame_core_top",
+        "side": "rileys_decor:block/everflame_core_side",
+        "bottom": "rileys_decor:block/everflame_core_bottom",
+        "top_off": "rileys_decor:block/everflame_core_top_off",
+        "side_off": "rileys_decor:block/everflame_core_side_off"
+      },
+      "drops": "自身 ×1",
+      "recipe": [
+        "everflame_core"
+      ]
     }
   ]
 }

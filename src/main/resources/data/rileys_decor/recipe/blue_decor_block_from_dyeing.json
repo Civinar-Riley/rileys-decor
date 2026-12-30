@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "minecraft:blue_dye"
+    }
+  ],
+  "result": {
+    "id": "rileys_decor:blue_decor_block",
+    "count": 8
+  }
+}

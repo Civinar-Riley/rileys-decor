@@ -1,6 +1,28 @@
 {
   "replace": false,
   "values": [
-    "rileys_decor:meander_stone_bricks_stairs"
+    "rileys_decor:meander_stone_bricks_stairs",
+    "rileys_decor:cloudstone_stairs",
+    "rileys_decor:polished_cloudstone_stairs",
+    "rileys_decor:cloudstone_bricks_stairs",
+    "rileys_decor:inkstone_stairs",
+    "rileys_decor:polished_inkstone_stairs",
+    "rileys_decor:inkstone_bricks_stairs",
+    "rileys_decor:white_decor_block_stairs",
+    "rileys_decor:orange_decor_block_stairs",
+    "rileys_decor:magenta_decor_block_stairs",
+    "rileys_decor:light_blue_decor_block_stairs",
+    "rileys_decor:yellow_decor_block_stairs",
+    "rileys_decor:lime_decor_block_stairs",
+    "rileys_decor:pink_decor_block_stairs",
+    "rileys_decor:gray_decor_block_stairs",
+    "rileys_decor:light_gray_decor_block_stairs",
+    "rileys_decor:cyan_decor_block_stairs",
+    "rileys_decor:purple_decor_block_stairs",
+    "rileys_decor:blue_decor_block_stairs",
+    "rileys_decor:brown_decor_block_stairs",
+    "rileys_decor:green_decor_block_stairs",
+    "rileys_decor:red_decor_block_stairs",
+    "rileys_decor:black_decor_block_stairs"
   ]
 }

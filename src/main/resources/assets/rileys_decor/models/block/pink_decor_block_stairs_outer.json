@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "rileys_decor:block/pink_decor_block",
+    "bottom": "rileys_decor:block/pink_decor_block",
+    "top": "rileys_decor:block/pink_decor_block"
+  }
+}

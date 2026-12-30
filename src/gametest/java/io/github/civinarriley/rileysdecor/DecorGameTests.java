@@ -323,7 +323,7 @@ public final class DecorGameTests {
         test.succeed();
     }
 
-    private static void craft(GameTestHelper test, Block output, int count, int width, Item... ingredients) {
+    static void craft(GameTestHelper test, Block output, int count, int width, Item... ingredients) {
         var level = test.getLevel();
         var stacks = Arrays.stream(ingredients).map(ItemStack::new).toList();
         var grid = CraftingInput.of(width, ingredients.length / width, stacks);
@@ -408,13 +408,19 @@ public final class DecorGameTests {
         ServerPlayer player = test.makeMockServerPlayerInLevel();
         for (Item item : List.of(Items.OAK_PLANKS, Items.COPPER_INGOT, Items.STONE_BRICKS, Items.OXIDIZED_CUT_COPPER,
                 CARVED_PILLAR.get().asItem(), MEANDER_STONE_BRICKS.get().asItem(),
-                Items.BAMBOO, Items.LILY_PAD, Items.PAPER)) {
+                Items.BAMBOO, Items.LILY_PAD, Items.PAPER, Items.CAMPFIRE, Items.PURPLE_CONCRETE,
+                Items.WHITE_CONCRETE, Items.BROWN_GLAZED_TERRACOTTA, Items.WHITE_WOOL)) {
             player.getInventory().add(new ItemStack(item));
+            player.inventoryMenu.broadcastChanges();
+        }
+        // 轮流放入同一格，避免 98 个方块塞满背包后跳过后续材料。
+        for (var block : ALL) {
+            player.getInventory().setItem(0, new ItemStack(block.get()));
             player.inventoryMenu.broadcastChanges();
         }
         List<ResourceLocation> recipes = test.getLevel().getRecipeManager().getRecipeIds()
                 .filter(id -> id.getNamespace().equals(RileysDecor.ID)).toList();
-        test.assertTrue(recipes.size() == 22, "Expected 22 decor recipes");
+        test.assertTrue(recipes.size() == 190, "Expected 190 decor recipes, found " + recipes.size());
         var missing = recipes.stream().filter(id -> !player.getRecipeBook().contains(id)).toList();
         test.assertTrue(missing.isEmpty(), "Recipes did not unlock on ingredient pickup: " + missing);
         test.succeed();

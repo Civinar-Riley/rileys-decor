@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "rileys_decor:block/inkstone_bricks",
+    "bottom": "rileys_decor:block/inkstone_bricks",
+    "top": "rileys_decor:block/inkstone_bricks"
+  }
+}

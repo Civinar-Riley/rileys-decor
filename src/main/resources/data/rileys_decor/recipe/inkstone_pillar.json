@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "rileys_decor:polished_inkstone"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:inkstone_pillar",
+    "count": 2
+  }
+}

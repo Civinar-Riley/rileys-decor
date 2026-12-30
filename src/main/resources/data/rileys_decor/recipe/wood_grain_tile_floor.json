@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:brown_glazed_terracotta"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:wood_grain_tile_floor",
+    "count": 4
+  }
+}

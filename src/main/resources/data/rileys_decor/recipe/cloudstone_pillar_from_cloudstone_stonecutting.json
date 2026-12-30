@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rileys_decor:cloudstone"
+  },
+  "result": {
+    "id": "rileys_decor:cloudstone_pillar",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rileys_decor:light_blue_decor_block"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:light_blue_decor_block_slab",
+    "count": 6
+  }
+}

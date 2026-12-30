@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MM",
+    "MM"
+  ],
+  "key": {
+    "M": {
+      "item": "rileys_decor:mosaic_decor"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:prismatic_tile",
+    "count": 4
+  }
+}

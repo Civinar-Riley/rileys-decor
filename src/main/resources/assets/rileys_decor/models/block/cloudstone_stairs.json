@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "rileys_decor:block/cloudstone",
+    "bottom": "rileys_decor:block/cloudstone",
+    "top": "rileys_decor:block/cloudstone"
+  }
+}

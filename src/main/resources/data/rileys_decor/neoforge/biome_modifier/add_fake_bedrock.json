@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#rileys_decor:has_fake_bedrock",
+  "features": "rileys_decor:fake_bedrock_ore",
+  "step": "underground_ores"
+}

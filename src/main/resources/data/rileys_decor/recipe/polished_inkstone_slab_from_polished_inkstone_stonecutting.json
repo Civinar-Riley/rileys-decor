@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rileys_decor:polished_inkstone"
+  },
+  "result": {
+    "id": "rileys_decor:polished_inkstone_slab",
+    "count": 2
+  }
+}

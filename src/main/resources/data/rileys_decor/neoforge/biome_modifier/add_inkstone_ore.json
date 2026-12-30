@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#rileys_decor:has_inkstone",
+  "features": "rileys_decor:inkstone_ore",
+  "step": "underground_ores"
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "rileys_decor:cloudstone"
+    },
+    {
+      "item": "minecraft:purple_dye"
+    }
+  ],
+  "result": {
+    "id": "rileys_decor:purple_decor_block",
+    "count": 8
+  }
+}

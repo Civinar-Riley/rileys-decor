@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "rileys_decor:block/inkstone_pillar_end",
+    "side": "rileys_decor:block/inkstone_pillar"
+  }
+}

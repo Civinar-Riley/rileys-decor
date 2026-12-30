@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "rileys_decor:cloudstone"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:polished_cloudstone",
+    "count": 4
+  }
+}

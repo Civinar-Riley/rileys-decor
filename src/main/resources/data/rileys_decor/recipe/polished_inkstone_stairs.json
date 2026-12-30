@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rileys_decor:polished_inkstone"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:polished_inkstone_stairs",
+    "count": 4
+  }
+}

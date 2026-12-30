@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "D D",
+    "D D"
+  ],
+  "key": {
+    "D": {
+      "tag": "rileys_decor:decor_blocks"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:mosaic_decor",
+    "count": 4
+  }
+}

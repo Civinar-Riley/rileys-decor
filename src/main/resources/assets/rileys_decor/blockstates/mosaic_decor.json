@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rileys_decor:block/mosaic_decor_0",
+        "weight": 30
+      },
+      {
+        "model": "rileys_decor:block/mosaic_decor_1",
+        "weight": 20
+      },
+      {
+        "model": "rileys_decor:block/mosaic_decor_2",
+        "weight": 20
+      },
+      {
+        "model": "rileys_decor:block/mosaic_decor_3",
+        "weight": 15
+      },
+      {
+        "model": "rileys_decor:block/mosaic_decor_4",
+        "weight": 10
+      },
+      {
+        "model": "rileys_decor:block/mosaic_decor_5",
+        "weight": 5
+      }
+    ]
+  }
+}
