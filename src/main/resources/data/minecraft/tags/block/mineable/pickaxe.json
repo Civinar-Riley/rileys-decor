@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "rileys_decor:copper_lantern",
+    "rileys_decor:stone_lantern",
+    "rileys_decor:carved_pillar",
+    "rileys_decor:copper_brick",
+    "rileys_decor:stone_plinth",
+    "rileys_decor:meander_stone_bricks",
+    "rileys_decor:meander_stone_bricks_stairs",
+    "rileys_decor:meander_stone_bricks_slab"
+  ]
+}

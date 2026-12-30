@@ -1,0 +1,485 @@
+{
+  "mod": {
+    "zh_cn": "莱利的装饰模组",
+    "en_us": "Riley's Décor",
+    "modid": "rileys_decor",
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "note": "1.21 起目录为单数：recipe / loot_table / tags/block；配方 result 用 {id, count}。"
+  },
+  "blocks": [
+    {
+      "id": "copper_lantern",
+      "zh_cn": "铜绿宫灯",
+      "en_us": "Copper Lantern",
+      "batch": 1,
+      "block_class": "Block（满格光源；不做悬挂）",
+      "hardness": 3.0,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": true
+      },
+      "sound": "COPPER",
+      "light_level": 15,
+      "flammable": false,
+      "map_color": "COLOR_ORANGE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/copper_lantern_top",
+        "side": "rileys_decor:block/copper_lantern_side"
+      },
+      "drops": "自身 ×1（石镐及以上才掉落）",
+      "recipe": "有序 3×3：铜锭 ×8 围萤石 ×1 → 1",
+      "notes": "固定铜绿外观，不参与氧化/涂蜡。"
+    },
+    {
+      "id": "stone_lantern",
+      "zh_cn": "石灯笼",
+      "en_us": "Stone Lantern",
+      "batch": 1,
+      "block_class": "Block（满格光源）",
+      "hardness": 2.0,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 12,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/stone_lantern_top",
+        "side": "rileys_decor:block/stone_lantern_side"
+      },
+      "drops": "自身 ×1（任意镐即可掉落）",
+      "recipe": "有序 3×3：四角石砖台阶 ×4 + 四边石砖 ×4 + 中心火把 ×1 → 1",
+      "notes": "亮度比宫灯低一档，庭院氛围光源。"
+    },
+    {
+      "id": "lattice_window",
+      "zh_cn": "木格窗",
+      "en_us": "Lattice Window",
+      "batch": 1,
+      "block_class": "Block（noOcclusion，cutout_mipped）",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "light_level": 0,
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "render_layer": "cutout_mipped",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/lattice_window_top",
+        "side": "rileys_decor:block/lattice_window_side"
+      },
+      "drops": "自身 ×1（空手也掉落）",
+      "recipe": "有序 3×3：四角 #minecraft:planks ×4 + 四边木棍 ×4（中心空）→ 4",
+      "notes": "贴图含透明镂空（顶面 100 像素、侧面 64 像素）。"
+    },
+    {
+      "id": "carved_pillar",
+      "zh_cn": "雕纹石柱",
+      "en_us": "Carved Pillar",
+      "batch": 1,
+      "block_class": "RotatedPillarBlock（axis = x/y/z，默认 y）",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "textures": {
+        "end": "rileys_decor:block/carved_pillar_top",
+        "side": "rileys_decor:block/carved_pillar_side"
+      },
+      "drops": "自身 ×1（任意镐即可掉落）",
+      "recipe": "有序 3×3：石砖 ×6 + 中列石砖台阶 ×3 → 3；切石机：石砖 ×1 → 1",
+      "notes": "顶/底端面用 _top，柱身四面用 _side；横放时柱端贴图跟随 axis。"
+    },
+    {
+      "id": "wooden_crate",
+      "zh_cn": "木箱",
+      "en_us": "Wooden Crate",
+      "batch": 1,
+      "block_class": "Block（纯装饰，无物品栏/无方块实体）",
+      "hardness": 2.5,
+      "explosion_resistance": 2.5,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "light_level": 0,
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/wooden_crate_top",
+        "side": "rileys_decor:block/wooden_crate_side"
+      },
+      "drops": "自身 ×1（空手也掉落）",
+      "recipe": "有序 3×3：上下行 #minecraft:planks ×6 + 中行两侧木棍 ×2 → 2",
+      "notes": "中间留空，不与原版箱子配方重叠。"
+    },
+    {
+      "id": "copper_brick",
+      "zh_cn": "铜绿雕砖",
+      "en_us": "Verdigris Brick",
+      "batch": 1,
+      "block_class": "Block",
+      "hardness": 3.0,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": true
+      },
+      "sound": "COPPER",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "COLOR_ORANGE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/copper_brick_top",
+        "side": "rileys_decor:block/copper_brick_side"
+      },
+      "drops": "自身 ×1（石镐及以上才掉落）",
+      "recipe": "有序 2×2：氧化切制铜块 ×4 → 4；切石机：氧化切制铜块 ×1 → 1",
+      "notes": "固定铜绿外观，不参与氧化/涂蜡。"
+    },
+    {
+      "id": "lattice_door",
+      "zh_cn": "木格门",
+      "en_us": "Lattice Door",
+      "batch": 2,
+      "block_class": "DoorBlock（两格高，可开关）",
+      "hardness": 3.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "light_level": 0,
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "render_layer": "cutout_mipped",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "lower",
+          "upper"
+        ],
+        "open": [
+          true,
+          false
+        ],
+        "hinge": [
+          "left",
+          "right"
+        ]
+      },
+      "textures": {
+        "bottom": "rileys_decor:block/lattice_door_bottom",
+        "top": "rileys_decor:block/lattice_door_top"
+      },
+      "drops": "自身 ×1（仅 half=lower 时掉落；空手也掉落）",
+      "recipe": "有序 2×3：左列 #minecraft:planks ×3 + 右列木棍 ×3 → 3",
+      "notes": "下格实心木板+横档+铁钉+门环（不透明）；上格格棂带透明镂空（7 色含透明）。"
+    },
+    {
+      "id": "wooden_railing",
+      "zh_cn": "木栏杆",
+      "en_us": "Wooden Railing",
+      "batch": 2,
+      "block_class": "自定义连接类（仿 FenceBlock：north/east/south/west）",
+      "hardness": 2.0,
+      "explosion_resistance": 3.0,
+      "tool": {
+        "preferred": "axe",
+        "mineable_tag": "minecraft:mineable/axe",
+        "requires_correct_tool_for_drops": false,
+        "needs_stone_tool": false
+      },
+      "sound": "WOOD",
+      "light_level": 0,
+      "flammable": {
+        "spread": 5,
+        "burn": 20,
+        "api": "FireBlock.setFlammable(block, 5, 20)"
+      },
+      "map_color": "WOOD",
+      "render_layer": "cutout_mipped",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "north": [
+          true,
+          false
+        ],
+        "east": [
+          true,
+          false
+        ],
+        "south": [
+          true,
+          false
+        ],
+        "west": [
+          true,
+          false
+        ]
+      },
+      "collision": {
+        "height": 1.0,
+        "unit": "格",
+        "note": "碰撞箱 1 格高（16/16）挡路/挡怪，不能直接跳过；连接段仿栅栏向相邻栏杆/实心方块延伸"
+      },
+      "textures": {
+        "top": "rileys_decor:block/wooden_railing_top",
+        "side": "rileys_decor:block/wooden_railing_side"
+      },
+      "drops": "自身 ×1（空手也掉落）",
+      "recipe": "有序 2×3：两侧木棍 ×6 + 中列 #minecraft:planks ×3 → 3",
+      "notes": "与原生栅栏配方形状对调（栅栏两侧木板、中列木棍），不撞配方。"
+    },
+    {
+      "id": "stone_plinth",
+      "zh_cn": "柱础",
+      "en_us": "Stone Plinth",
+      "batch": 2,
+      "block_class": "SlabBlock（type = bottom/top/double 三态：贴地 / 倒贴天花板 / 叠成整块）",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "bottom",
+          "top",
+          "double"
+        ]
+      },
+      "textures": {
+        "top": "rileys_decor:block/stone_plinth_top",
+        "side": "rileys_decor:block/stone_plinth_side"
+      },
+      "drops": "type=double 掉 2 个，其余掉 1 个（战利品表已实现）",
+      "recipe": "有序 1×3：雕纹石柱 ×3 → 6",
+      "notes": "slab 模型高度 8px，贴图整体 16×16 铺底/盖顶；垫在雕纹石柱下即完整柱础。"
+    },
+    {
+      "id": "meander_stone_bricks",
+      "zh_cn": "回纹石砖",
+      "en_us": "Meander Stone Bricks",
+      "batch": 2,
+      "block_class": "Block（满方块）",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": true,
+      "waterlogged": false,
+      "push_reaction": "NORMAL",
+      "state_properties": {},
+      "textures": {
+        "top": "rileys_decor:block/meander_stone_bricks_top",
+        "side": "rileys_decor:block/meander_stone_bricks_side"
+      },
+      "drops": "自身 ×1（任意镐即可掉落）",
+      "recipe": "有序 2×2：雕纹石柱 ×4 → 4",
+      "notes": "顶面回纹拼花方砖，侧面错缝石砖 + 每砖小回纹。"
+    },
+    {
+      "id": "meander_stone_bricks_stairs",
+      "zh_cn": "回纹石砖楼梯",
+      "en_us": "Meander Stone Brick Stairs",
+      "batch": 2,
+      "block_class": "StairBlock（状态材质引用 meander_stone_bricks 的 BlockState）",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "facing": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "straight",
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right"
+        ],
+        "waterlogged": [
+          true,
+          false
+        ]
+      },
+      "textures": {
+        "top": "rileys_decor:block/meander_stone_bricks_top",
+        "side": "rileys_decor:block/meander_stone_bricks_side"
+      },
+      "drops": "自身 ×1（任意镐即可掉落）",
+      "recipe": "有序 3×3：回纹石砖 ×6 排成楼梯形 → 4；切石机：回纹石砖 ×1 → 1",
+      "notes": "复用回纹石砖贴图，不新增贴图；模型用原版 stairs 模板。"
+    },
+    {
+      "id": "meander_stone_bricks_slab",
+      "zh_cn": "回纹石砖台阶",
+      "en_us": "Meander Stone Brick Slab",
+      "batch": 2,
+      "block_class": "SlabBlock（type = bottom/top/double，可含水）",
+      "hardness": 1.5,
+      "explosion_resistance": 6.0,
+      "tool": {
+        "preferred": "pickaxe",
+        "mineable_tag": "minecraft:mineable/pickaxe",
+        "requires_correct_tool_for_drops": true,
+        "needs_stone_tool": false
+      },
+      "sound": "STONE",
+      "light_level": 0,
+      "flammable": false,
+      "map_color": "STONE",
+      "render_layer": "solid",
+      "occludes": false,
+      "waterlogged": true,
+      "push_reaction": "NORMAL",
+      "state_properties": {
+        "type": [
+          "bottom",
+          "top",
+          "double"
+        ],
+        "waterlogged": [
+          true,
+          false
+        ]
+      },
+      "textures": {
+        "top": "rileys_decor:block/meander_stone_bricks_top",
+        "side": "rileys_decor:block/meander_stone_bricks_side"
+      },
+      "drops": "type=double 掉 2 个，其余掉 1 个（战利品表已实现）",
+      "recipe": "有序 1×3：回纹石砖 ×3 → 6；切石机：回纹石砖 ×1 → 2",
+      "notes": "复用回纹石砖贴图，不新增贴图；模型用原版 slab 模板。"
+    }
+  ]
+}

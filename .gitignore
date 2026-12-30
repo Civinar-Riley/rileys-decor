@@ -1,0 +1,11 @@
+.gradle/
+build/
+run*/
+out/
+releases/
+*.iml
+.idea/
+.vscode/
+.classpath
+.project
+.local/

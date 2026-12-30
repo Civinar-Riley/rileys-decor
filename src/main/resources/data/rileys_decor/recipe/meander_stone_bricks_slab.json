@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "rileys_decor:meander_stone_bricks"
+    }
+  },
+  "result": {
+    "id": "rileys_decor:meander_stone_bricks_slab",
+    "count": 6
+  }
+}
