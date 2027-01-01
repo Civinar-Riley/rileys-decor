@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成《莱利的装饰模组 / Riley's Décor》的 blockstates、方块模型與物品模型。
+"""生成《莱利的装饰模组 / Riley's Decor》的 blockstates、方块模型與物品模型。
 
 运行：python tools/assets/build_models.py
 输出目录：src/main/resources/assets/rileys_decor/{blockstates,models/block,models/item}

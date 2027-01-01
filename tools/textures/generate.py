@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""《莱利的装饰模组 / Riley's Décor》16x16 贴图生成脚本（两批共 12 个方块）。
+"""《莱利的装饰模组 / Riley's Decor》16x16 贴图生成脚本（两批共 12 个方块）。
 
 运行：python tools/textures/generate.py
 输出：

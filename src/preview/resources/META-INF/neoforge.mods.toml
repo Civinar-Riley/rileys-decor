@@ -5,7 +5,7 @@ license="MIT"
 [[mods]]
 modId="decor_preview"
 version="1.0"
-displayName="Décor Preview"
+displayName="Decor Preview"
 
 [[dependencies.decor_preview]]
 modId="rileys_decor"

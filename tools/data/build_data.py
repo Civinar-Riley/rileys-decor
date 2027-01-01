@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成《莱利的装饰模组 / Riley's Décor》数据资源：配方、战利品表、标签、语言（写入 src/main/resources）
+"""生成《莱利的装饰模组 / Riley's Decor》数据资源：配方、战利品表、标签、语言（写入 src/main/resources）
 以及 docs/方块属性.json。
 运行：python tools/data/build_data.py
 """
@@ -376,6 +376,7 @@ NAMES = [
 NAMES.extend(expansion.NAMES)
 text = [(f"block.{NS}.{i}", zh, en) for i, zh, en in NAMES]
 text.extend(expansion_data.extra_text())
+text.append((f"itemGroup.{NS}", "莱利的装饰模组", "Riley's Decor"))
 w(os.path.join("assets", NS, "lang", "zh_cn.json"), {k: zh for k, zh, _ in text})
 w(os.path.join("assets", NS, "lang", "en_us.json"), {k: en for k, _, en in text})
 
@@ -613,7 +614,7 @@ BLOCKS.extend(expansion_data.properties(new_recipes, TAGS))
 assert len(BLOCKS) == len(LOOT) == len(NAMES) == 116
 w("方块属性.json", {
     "mod": {
-        "zh_cn": "莱利的装饰模组", "en_us": "Riley's Décor", "modid": NS,
+        "zh_cn": "莱利的装饰模组", "en_us": "Riley's Decor", "modid": NS,
         "minecraft": "1.21.1", "loader": "NeoForge",
         "note": "1.21 起目录为单数：recipe / loot_table / tags/block；配方 result 用 {id, count}。",
     },

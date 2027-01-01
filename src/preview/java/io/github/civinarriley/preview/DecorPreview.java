@@ -67,7 +67,7 @@ public final class DecorPreview {
     private static View view;
 
     private static class Catalog extends Screen {
-        Catalog() { super(Component.literal("Riley's Décor")); }
+        Catalog() { super(Component.literal("Riley's Decor")); }
         @Override public boolean isPauseScreen() { return false; }
         @Override public void render(GuiGraphics graphics, int x, int y, float partial) {
             graphics.fill(0, 0, width, height, 0xfff7f3e9);
@@ -167,7 +167,10 @@ public final class DecorPreview {
                 || (MC.screen != null && !(MC.screen instanceof Catalog))) return;
         if (stage == Stage.LOADING) {
             new ModelCheck().run();
-            next();
+            if (Boolean.getBoolean("decor.preview.creativeOnly")) {
+                stage = Stage.DONE;
+                CreativeTabPreview.start();
+            } else next();
         } else if (stage == Stage.ARRIVED && view.seat() && ticks > 15 && MC.hitResult instanceof BlockHitResult hit
                 && hit.getType() == HitResult.Type.BLOCK && hit.getBlockPos().equals(view.seatPos())) {
             require(MC.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit).consumesAction(), "Seat click failed");

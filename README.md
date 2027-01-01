@@ -1,10 +1,14 @@
-# 莱利的装饰模组 · Riley's Décor
+# 莱利的装饰模组 · Riley's Decor
 
-**0.3.0** 适用于 Minecraft **1.21.1**、NeoForge **21.1.268** 和 Java 21。模组 ID 为 `rileys_decor`，包名为 `io.github.civinarriley.rileysdecor`。
+**0.3.1** 适用于 Minecraft **1.21.1**、NeoForge **21.1.268** 和 Java 21。模组 ID 为 `rileys_decor`，包名为 `io.github.civinarriley.rileysdecor`。
 
-共 116 个建筑和装饰方块，均使用 16×16 贴图。创造模式下可在「建筑方块」页找到全部方块。生存模式提供 190 条配方，获得对应材料后解锁。
+共 116 个建筑和装饰方块，均使用 16×16 贴图。创造模式下可在独立的「莱利的装饰模组」页找到全部方块，标签使用铜绿宫灯图标，位于原版标签之后，通过背包上方的翻页箭头切换。英文名称统一为 `Riley's Decor`。生存模式提供 190 条配方，获得对应材料后解锁。
 
-[下载 0.3.0 JAR](https://github.com/Civinar-Riley/rileys-decor/releases/download/v0.3.0/rileys-decor-1.21.1-0.3.0.jar) · [发布说明与校验值](https://github.com/Civinar-Riley/rileys-decor/releases/tag/v0.3.0) · [第四批方块与配方](docs/第四批方块与配方.md) · [构建与游戏测试](#构建与游戏测试)
+[下载 0.3.1 JAR](https://github.com/Civinar-Riley/rileys-decor/releases/download/v0.3.1/rileys-decor-1.21.1-0.3.1.jar) · [发布说明与校验值](https://github.com/Civinar-Riley/rileys-decor/releases/tag/v0.3.1) · [第四批方块与配方](docs/第四批方块与配方.md) · [构建与游戏测试](#构建与游戏测试)
+
+![独立的创造模式标签页，集中展示本模组方块](previews/in-game/creative-tab.png)
+
+[英文标签页](previews/in-game/creative-tab-en.png) · [使用 ASCII 模组 ID 搜索全部方块](previews/in-game/creative-search.png) · [0.3.1 验证记录](docs/验证记录-0.3.1.md)
 
 将 JAR 放进游戏实例的 `mods` 文件夹。升级时请移出旧版 JAR。联机时，服务端和客户端都要安装相同版本。
 
@@ -119,14 +123,18 @@ python tools/assets/test_porch.py   # 第三批模型与实际贴图检查
 ```bash
 bash gradlew build runGameTestServer
 bash gradlew runPreview
+bash gradlew runPreview -PcreativePreview # 创造标签页、取物、滚动、搜索和中英文名称
 ```
 
-产物位于 `build/libs/rileys-decor-1.21.1-0.3.0.jar`。41 项游戏测试覆盖配方与解锁、掉落、方块拼接、蒲团交互、晶核效果和世界生成配置。测试和预览代码均独立于成品。
+产物位于 `build/libs/rileys-decor-1.21.1-0.3.1.jar`。41 项游戏测试覆盖配方与解锁、掉落、方块拼接、蒲团交互、晶核效果和世界生成配置。测试和预览代码均独立于成品。
 
 `runPreview` 需要图形环境。它在 `build/preview/` 创建独立世界，加载刚构建的 JAR，检查 4,206 个方块状态和 116 个物品模型，实测两款蒲团并保存截图。日志出现 `DECOR PREVIEW PASS` 后客户端自动退出。
 
+加上 `-PcreativePreview` 可单独检查创造背包与名称；它仍会遍历方块和物品模型，并通过实际点击、取物、滚动、ASCII 模组 ID 搜索及语言切换保存三张界面截图，成功后输出 `DECOR CREATIVE PREVIEW PASS`。
+
 ## 版本
 
+- `0.3.1` 加入独立的创造模式标签页，集中展示全部 116 个方块；英文模组名称统一为 `Riley's Decor`。
 - `0.3.0` 新增 98 个方块和 168 条配方，加入两套石材、十六色发光饰块、图案地砖与地毯、可坐的蒲团和长明晶核。
 - [`0.2.0`](https://github.com/Civinar-Riley/rileys-decor/releases/tag/v0.2.0) 加入「檐下小坐」六款装饰、六条合成配方、自动拼接和对应的游戏测试。
 - `0.1.2` 更新 20 张方块贴图和木格门物品图标，改善窗棂、雕纹和砖缝的连铺效果，新增 4 项贴图检查。

@@ -42,6 +42,9 @@ neoForge {
             programArgument '1600'
             programArgument '--height'
             programArgument '900'
+            if (project.hasProperty('creativePreview')) {
+                systemProperty 'decor.preview.creativeOnly', 'true'
+            }
         }
         client {
             client()
