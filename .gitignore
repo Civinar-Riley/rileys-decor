@@ -1,13 +1,27 @@
+# 构建与本地运行产物
 .gradle/
 build/
 run*/
 out/
 releases/
+
+# 编辑器与本机配置
 *.iml
 .idea/
 .vscode/
 .classpath
 .project
 .local/
+
+# Python 缓存
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
+# 临时文件
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db

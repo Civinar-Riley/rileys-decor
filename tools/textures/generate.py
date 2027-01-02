@@ -5,8 +5,8 @@
 输出：
   src/main/resources/assets/rileys_decor/textures/block/<id>_top/_side.png   方块贴图（16x16 RGBA）
   src/main/resources/assets/rileys_decor/textures/item/lattice_door.png    木格门物品图标（16x16）
-  previews/textures/batch1/preview_sheet.png + <id>.png                   第一批预览
-  previews/textures/batch2/preview_sheet_batch2.png + <id>.png            第二批预览
+  previews/textures/batch1/preview_sheet.png                             第一批总览
+  previews/textures/batch2/preview_sheet_batch2.png                       第二批总览
   previews/textures/tiling.png                                          4×3 连铺预览
 """
 import os
@@ -683,9 +683,6 @@ def build_previews():
     font_small = load_font(15)
     font_cap = load_font(13)
     cards = [build_card(bid, cn, font_title, font_small, font_cap) for bid, cn in BLOCKS]
-    # 单块预览
-    for (bid, cn), card in zip(BLOCKS, cards):
-        card.save(os.path.join(PREVDIR_B1, bid + ".png"))
     # 总览
     cols, rows = 2, 3
     gap = 20
@@ -755,8 +752,6 @@ def build_batch2_previews():
         rr, cc = divmod(i, 2)
         sheet.paste(card, (gap + cc * (760 + gap), gap + rr * (400 + gap)))
     sheet.save(os.path.join(PREVDIR_B2, "preview_sheet_batch2.png"))
-    for (bid, cn, kind), card in zip(BATCH2, cards):
-        card.save(os.path.join(PREVDIR_B2, bid + ".png"))
     return True
 
 

@@ -79,10 +79,10 @@
 
 ```
 ├─ docs/                  设计文档与方块属性 JSON
-├─ previews/              概念稿（concepts/）、贴图（textures/）、模型（models/）与实机截图（in-game/）
+├─ previews/              贴图总览与连铺图（textures/）、成品模型（models/）与实机截图（in-game/）
 ├─ tools/
 │  ├─ expansion.py           第四批方块 ID、颜色、纹样和注册顺序
-│  ├─ textures/generate.py   生成方块贴图、门物品图标、单块及连铺预览
+│  ├─ textures/generate.py   生成方块贴图、门物品图标、贴图总览及连铺预览
 │  ├─ textures/test_tiling.py 检查边缘亮度、窗棂宽度、回纹接缝和砖缝错位
 │  ├─ data/build_data.py     生成配方、战利品表、标签、语言与 docs/方块属性.json
 │  ├─ assets/build_models.py 生成 blockstates、方块模型与物品模型
@@ -103,6 +103,8 @@
       ├─ assets/rileys_decor/         贴图、语言、blockstates、方块/物品模型
       └─ data/                        配方、解锁进度、战利品表、标签与世界生成
 ```
+
+构建产物、测试世界和临时文件不纳入版本控制。传输包与调试截图放在 `build/`，本地留存的正式 JAR 放在 `releases/`。`previews/` 保留文档引用的成品展示图。
 
 ## 重新生成资源
 
